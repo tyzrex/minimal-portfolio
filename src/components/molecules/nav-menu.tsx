@@ -1,93 +1,126 @@
 "use client";
-
-import type React from "react";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import Link, { menuSlide } from "./link";
-import { Button } from "../ui/button";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { containDialogFocus } from "@/lib/dialog-focus";
+import { X, ArrowUpRight } from "lucide-react";
 
-const navItems = [
-  {
-    title: "Home",
-    href: "/",
-  },
-  {
-    title: "Photography",
-    href: "/photography",
-  },
-  {
-    title: "Stories",
-    href: "/stories",
-  },
-  // {
-  //   title: "Projects",
-  //   href: "/projects", // Updated to new projects page
-  // },
-  {
-    title: "Visitors Board", // Added visitors board link
-    href: "/visitors-board",
-  },
-  {
-    title: "Contact",
-    href: "/#contact",
-  },
+const primary = [
+  { title: "Home", href: "/" },
+  { title: "Work", href: "/work" },
+  { title: "About", href: "/about" },
+  { title: "Services", href: "/#services" },
+  { title: "Contact", href: "/#contact" },
+];
+const secondary = [
+  { title: "Photography", href: "/photography" },
+  { title: "Writing", href: "/stories" },
 ];
 
-export default function NavMenu({
-  setIsActive,
-}: {
-  setIsActive: React.Dispatch<React.SetStateAction<boolean>>;
-}) {
+export default function NavMenu({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
-  const [selectedIndicator, setSelectedIndicator] = useState(pathname);
-
+  const dialog = useRef<HTMLDialogElement>(null);
+  const lenis = useLenis();
+  useEffect(() => {
+    const element = dialog.current;
+    const overflow = document.body.style.overflow;
+    if (element && !element.open) element.showModal();
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    return () => {
+      element?.close();
+      document.body.style.overflow = overflow;
+      lenis?.start();
+    };
+  }, [lenis]);
   return (
-    <motion.div
+    <dialog
+      ref={dialog}
       id="sidebar-navigation"
-      role="navigation"
-      aria-label="Main navigation"
-      data-lenis-prevent
-      variants={menuSlide}
-      initial="initial"
-      animate="enter"
-      exit="exit"
-      className="h-[100dvh] w-[min(90vw,36rem)] xl:w-[40%] overflow-y-auto overscroll-contain bg-neutral-900 dark:bg-background fixed top-0 right-0 z-40 text-white shadow-2xl"
+      aria-labelledby="navigation-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={containDialogFocus}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
+          )
+            onClose();
+        }
+      }}
+      className="site-menu fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-[min(90vw,36rem)] max-w-none border-l bg-neutral-900 text-white p-0 dark:bg-background shadow-2xl"
     >
-      <div className="flex flex-col justify-between min-h-full px-6 pb-10 md:pb-12 md:px-10 ">
-        <div
-          onMouseLeave={() => {
-            setSelectedIndicator(pathname);
-          }}
-          className="flex flex-col gap-4 hero-typography-normal"
-        >
-          <div className="border-b h-20 md:h-28 flex items-center w-full justify-between mb-8 md:mb-12">
-            <p className="text-2xl">Navigation</p>
-
-            <Button
-              title="Close"
-              onClick={() => {
-                setIsActive(false);
-              }}
-              className="p-0 rounded-full"
-            >
-              <X className="w-10 h-10 rounded-full bg-red-600 p-2 dark:text-white" />
-            </Button>
-          </div>
-          {navItems.map((data, index) => {
-            return (
-              <Link
-                key={index}
-                data={{ ...data, index }}
-                isActive={selectedIndicator == data.href}
-                setSelectedIndicator={setSelectedIndicator}
-                setIsActive={setIsActive} // Pass setIsActive to close menu on click
-              ></Link>
-            );
-          })}
+      <div
+        data-lenis-prevent
+        className="h-full overflow-y-auto overscroll-contain px-6 pb-10 md:px-10"
+      >
+        <div className="flex h-20 md:h-28 items-center justify-between border-b border-white/15">
+          <p id="navigation-title" className="text-2xl">
+            Navigation
+          </p>
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={onClose}
+            className="flex size-10 items-center justify-center rounded-full bg-accent-red hover:bg-accent-red/90"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
         </div>
+        <nav aria-label="Main navigation" className="py-10 flex flex-col gap-5">
+          {primary.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              onClick={onClose}
+              aria-current={
+                item.href === "/#contact"
+                  ? undefined
+                  : (
+                        item.href === "/"
+                          ? pathname === "/"
+                          : pathname.startsWith(item.href)
+                      )
+                    ? "page"
+                    : undefined
+              }
+              className="hero-typography-normal hover:text-accent-red aria-[current=page]:text-accent-red transition-colors"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
+        <nav
+          aria-label="More about Sulav"
+          className="flex flex-col gap-4 border-t border-white/15 pt-7 text-lg text-white/70"
+        >
+          {secondary.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              onClick={onClose}
+              className="hover:text-white"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
+        <a
+          href="mailto:sulavbaral58@gmail.com"
+          className="mt-10 inline-flex max-w-full items-center gap-2 text-sm text-white/60 hover:text-white break-all"
+        >
+          sulavbaral58@gmail.com{" "}
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        </a>
       </div>
-    </motion.div>
+    </dialog>
   );
 }

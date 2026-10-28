@@ -1,78 +1,79 @@
-import { Code, Palette, Database, ArrowRight, CheckCircle } from "lucide-react";
-import { Button } from "../ui/button";
 import SectionHeader from "../reusables/section-header";
 import SectionWrapper from "../wrappers/section-wrapper";
-import Link from "next/link";
-import { Badge } from "../ui/badge";
-import WordBadge from "@/components/atoms/word-badge";
 
+const services = [
+  {
+    title: "Business websites",
+    description:
+      "A responsive site that explains what your business does, presents your services, and makes it easy for customers to contact you.",
+  },
+  {
+    title: "Web applications",
+    description:
+      "React and Next.js interfaces for dashboards, account-based tools, and workflows, with API and CMS integrations where needed.",
+  },
+  {
+    title: "Design to development",
+    description:
+      "An existing design turned into a working interface, with attention to smaller screens, keyboard navigation, and consistent components.",
+  },
+];
+const process = [
+  {
+    title: "Discuss & scope",
+    description:
+      "We clarify the audience, required pages or features, content, budget, and timeline before agreeing on the work.",
+  },
+  {
+    title: "Build & review",
+    description:
+      "I implement the agreed scope and share progress for feedback, checking layouts and interactions across screen sizes.",
+  },
+  {
+    title: "Launch & handover",
+    description:
+      "We review the finished work, prepare it for deployment, and go through how to use or update it. Ongoing support can be scoped separately.",
+  },
+];
 export default function ServicesSection() {
   return (
     <SectionWrapper>
-      <SectionHeader title="what i do" />
-
-      <div className="">
-        <div className="flex flex-wrap gap-3 mb-8">
-          <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-green-300 dark:border-green-700">
-            <CheckCircle className="w-3 h-3 mr-1" />
-            Available for Projects
-          </Badge>
-          <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 border-blue-300 dark:border-blue-700">
-            Quick Turnaround
-          </Badge>
-          <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 border-purple-300 dark:border-purple-700">
-            Modern Tech Stack
-          </Badge>
+      <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div>
+          <SectionHeader title="what I do" />
+          <p className="section-p-typography max-w-sm">Websites for your business. Interfaces for your product. Built with care from the first screen to launch.</p>
+          <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-accent-red">Discuss your project <span aria-hidden="true">↗</span></a>
         </div>
-
-        <p className="section-p-typography mb-12">
-          I specialize in creating modern, responsive web experiences that users
-          love. From simple landing pages to complex web applications, I help
-          businesses and individuals bring their digital ideas to life with
-          clean code and thoughtful design.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-16 mb-12">
-          {services.map((service, index) => (
-            <div key={index} className="text-left">
-              <div className="w-16 h-16 bg-accent-red/10 rounded-full flex items-center justify-center mb-4">
-                <service.icon className="w-8 h-8 text-accent-red" />
-              </div>
-              <h3 className="text-lg font-semibold mb-3">{service.title}</h3>
-              <p className="section-p-typography mb-4">{service.description}</p>
-              <div className="flex flex-wrap justify-start gap-1">
-                {service.technologies.map((tech, idx) => (
-                  <WordBadge variant={"light"} key={idx} word={tech} />
-                ))}
-              </div>
+        <div className="min-w-0 divide-y border-y">
+          {services.map((service, i) => (
+            <div key={service.title} className="grid grid-cols-[1.5rem_1fr] gap-x-4 py-6 first:pt-6 sm:grid-cols-[2rem_1fr] md:grid-cols-[2rem_1fr_1.5fr] md:gap-x-6">
+              <span className="pt-1 text-xs tabular-nums text-accent-red">0{i + 1}</span>
+              <h3 className="sub-section-title-typography !mb-0">{service.title}</h3>
+              <p className="col-start-2 mt-3 text-base leading-relaxed text-muted-foreground md:col-start-auto md:mt-0">{service.description}</p>
             </div>
           ))}
         </div>
       </div>
+      <div className="mt-10 border-t pt-8 md:mt-14 md:pt-10">
+        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="sub-section-title-typography !mb-0">Working together</h3>
+          <p className="text-sm text-muted-foreground">A clear scope. Regular feedback. A considered handover.</p>
+        </div>
+        <ol className="grid gap-0 md:grid-cols-3 md:gap-8">
+          {process.map((step, i) => (
+            <li key={step.title} className="relative grid grid-cols-[1.75rem_1fr] gap-x-4 pb-7 last:pb-0 md:block md:pb-0">
+              <div className="relative self-stretch md:mb-4 md:flex md:items-center md:gap-4">
+                <span className="relative z-10 flex size-7 items-center justify-center rounded-full border bg-background text-xs tabular-nums">{i + 1}</span>
+                {i < process.length - 1 && <span aria-hidden="true" className="absolute left-3.5 top-7 h-full border-l md:static md:h-px md:flex-1 md:border-l-0 md:border-t" />}
+              </div>
+              <div>
+                <h4 className="text-base averta-semibold mb-2">{step.title}</h4>
+                <p className="text-base text-muted-foreground leading-relaxed">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </SectionWrapper>
   );
 }
-
-const services = [
-  {
-    icon: Code,
-    title: "Frontend Development",
-    description:
-      "Modern React and Next.js applications with responsive design and smooth animations.",
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    icon: Palette,
-    title: "UI/UX Implementation",
-    description:
-      "Converting designs into pixel-perfect, interactive user interfaces that users love.",
-    technologies: ["Figma to Code", "CSS3", "Framer Motion", "SASS"],
-  },
-  {
-    icon: Database,
-    title: "CMS & Full-Stack",
-    description:
-      "Content management systems, API integrations, and small full-stack applications.",
-    technologies: ["Strapi", "Node.js", "PostgreSQL", "REST APIs"],
-  },
-];

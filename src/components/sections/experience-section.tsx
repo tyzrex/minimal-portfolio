@@ -30,13 +30,13 @@ export default function ExperienceSection() {
                 </p>
               </div>
 
-              <p className="md:flex items-center gap-2 flex-wrap hidden">
+              <div className="md:flex items-center gap-2 flex-wrap hidden">
                 <WordBadge word="react" variant={"light"} />
                 <WordBadge variant={"light"} word="typescript" />
                 <WordBadge variant={"light"} word="nextjs" />
                 <WordBadge variant={"light"} word="tailwindcss" />
                 <WordBadge variant={"light"} word="nodejs" />
-              </p>
+              </div>
             </div>
           </div>
 
@@ -55,13 +55,13 @@ export default function ExperienceSection() {
                 </p>
               </div>
 
-              <p className="hidden md:flex items-center gap-2 flex-wrap">
+              <div className="hidden md:flex items-center gap-2 flex-wrap">
                 <WordBadge variant={"light"} word="react" />
                 <WordBadge variant={"light"} word="nextjs" />
                 <WordBadge variant={"light"} word="typescript" />
                 <WordBadge variant={"light"} word="tailwindcss" />
                 <WordBadge variant={"light"} word="figma" />
-              </p>
+              </div>
             </div>
           </div>
         </div>
@@ -84,13 +84,13 @@ export default function ExperienceSection() {
                 </p>
               </div>
 
-              <p className="md:flex items-center gap-2 flex-wrap hidden">
+              <div className="md:flex items-center gap-2 flex-wrap hidden">
                 <WordBadge word="react" variant={"light"} />
                 <WordBadge variant={"light"} word="typescript" />
                 <WordBadge variant={"light"} word="redux" />
                 <WordBadge variant={"light"} word="material-ui" />
                 <WordBadge variant={"light"} word="flutter" />
-              </p>
+              </div>
             </div>
           </div>
 
@@ -111,13 +111,13 @@ export default function ExperienceSection() {
                 </p>
               </div>
 
-              <p className="hidden md:flex items-center gap-2 flex-wrap">
+              <div className="hidden md:flex items-center gap-2 flex-wrap">
                 <WordBadge variant={"light"} word="react" />
                 <WordBadge variant={"light"} word="nextjs" />
                 <WordBadge variant={"light"} word="tailwindcss" />
                 <WordBadge variant={"light"} word="shadcn-ui" />
                 <WordBadge variant={"light"} word="docker" />
-              </p>
+              </div>
             </div>
           </div>
         </div>

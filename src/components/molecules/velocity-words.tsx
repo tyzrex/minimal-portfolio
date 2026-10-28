@@ -5,6 +5,7 @@ import { wrap } from "@motionone/utils"
 import {
   motion,
   useAnimationFrame,
+  useReducedMotion,
   useMotionValue,
   useScroll,
   useSpring,
@@ -27,6 +28,7 @@ interface ParallaxProps {
 
 export function VelocityScroll({ text, default_velocity = 5, className }: VelocityScrollProps) {
   function ParallaxText({ children, baseVelocity = 100, className }: ParallaxProps) {
+    const reducedMotion = useReducedMotion()
     const baseX = useMotionValue(0)
     const { scrollY } = useScroll()
     const scrollVelocity = useVelocity(scrollY)
@@ -63,6 +65,7 @@ export function VelocityScroll({ text, default_velocity = 5, className }: Veloci
 
     const directionFactor = React.useRef<number>(1)
     useAnimationFrame((t, delta) => {
+      if (reducedMotion) return
       let moveBy = directionFactor.current * baseVelocity * (delta / 1000)
 
       if (velocityFactor.get() < 0) {
@@ -80,7 +83,7 @@ export function VelocityScroll({ text, default_velocity = 5, className }: Veloci
       <div className="w-full overflow-hidden whitespace-nowrap" ref={containerRef}>
         <motion.div className={cn("inline-block", className)} style={{ x }}>
           {Array.from({ length: repetitions }).map((_, i) => (
-            <span key={i} ref={i === 0 ? textRef : null}>
+            <span aria-hidden={i > 0 ? true : undefined} key={i} ref={i === 0 ? textRef : null}>
               {children}{" "}
             </span>
           ))}

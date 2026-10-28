@@ -3,51 +3,25 @@ import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Sparkles, Briefcase, NotepadText } from "lucide-react";
 import SpotifyWidget from "../widgets/spotify-widget";
+import BrandWireframe from "../atoms/brand-wireframe";
 
 export default function HeroSection() {
   return (
     <>
       <section className="h-auto md:border-b">
         <div className="grid grid-cols-1 xl:grid-cols-2">
-          <div className="relative xl:border-r-2 p-0 xl:p-6 flex flex-col gap-6 sm:gap-8 xl:gap-10 items-center justify-center order-last xl:order-first min-h-[300px] sm:min-h-[400px] xl:min-h-[500px]">
-            <SpotifyWidget />
-
-            <div className="grid grid-cols-2 xl:grid-rows-2 w-full h-full xl:absolute xl:top-0 xl:left-0 xl:-z-10">
-              <div className="border-r-2 border-b-2 h-full w-full p-5 ">
-                <div className="flex items-center justify-center h-full w-full ">
-                  <span className="hero-typography-normal">s</span>
-                  <span className="hero-typography-normal">b</span>
-                  <span className="hero-typography-normal text-accent-red">
-                    .
-                  </span>
-                </div>
-              </div>
-              <div className="border-b-2 h-full w-full p-5">
-                <div className="flex items-center justify-center h-full w-full ">
-                  <span className="hero-typography-normal">{"<"}</span>
-                  <span className="hero-typography-normal">d</span>
-                  <span className="hero-typography-normal">e</span>
-                  <span className="hero-typography-normal">v</span>
-                  <span className="hero-typography-normal">{" />"}</span>
-                </div>
-              </div>
-              <div className="border-r-2 h-full w-full p-5">
-                <div className="flex items-center justify-center h-full w-full ">
-                  <span className="hero-typography-normal">s</span>
-                  <span className="hero-typography-normal">t</span>
-                  <span className="hero-typography-normal">u</span>
-                </div>
-              </div>
-              <div className="h-full w-full p-5">
-                <div className="flex items-center justify-center h-full w-full ">
-                  <span className="hero-typography-normal">d</span>
-                  <span className="hero-typography-normal">i</span>
-                  <span className="hero-typography-normal">o</span>
-                </div>
-              </div>
+          <div data-brand-panel className="relative xl:border-r-2 p-0 xl:p-6 flex flex-col items-center justify-center order-last xl:order-first min-h-[300px] sm:min-h-[400px] xl:min-h-[500px]">
+            <BrandWireframe />
+            <div
+              className="absolute inset-x-5 bottom-4 flex items-center justify-between gap-3 text-xs text-muted-foreground pointer-events-none"
+              aria-hidden="true"
+            >
+              <span>sb. / studio</span>
+              <span>Kathmandu, Nepal</span>
             </div>
-
-            {/* Spotify Now Playing Widget */}
+            <div className="hero-spotify absolute bottom-12 left-5 right-5 flex justify-center">
+              <SpotifyWidget />
+            </div>
           </div>
           <div className="flex flex-col gap-10 xl:p-10 2xl:p-16 my-10 xl:my-0">
             <div className="flex flex-col xl:mx-auto">
@@ -75,23 +49,24 @@ export default function HeroSection() {
             </div>
 
             <div className="flex flex-col md:flex-row items-center justify-end gap-3">
-              <Link prefetch={false} href="#contact" className="w-full">
-                <Button className="w-full text-lg dark:text-white dark:hover:bg-accent-red dark:bg-secondary dark:border  transition-colors duration-300">
-                  <Briefcase className="w-4 h-4 mr-2" />
-                  Hire Me
-                </Button>
-              </Link>
-              <Link
-                href={"/Sulav_Baral_Resume.pdf"}
-                download
-                prefetch={false}
-                className="w-full"
+              <Button
+                asChild
+                className="w-full text-lg dark:text-white dark:hover:bg-accent-red dark:bg-secondary dark:border transition-colors duration-300"
               >
-                <Button className="w-full bg-accent-red text-lg text-white hover:bg-accent-red/70 transition-colors duration-300">
-                  <NotepadText className="w-4 h-4 mr-2" />
+                <Link prefetch={false} href="#contact">
+                  <Briefcase className="size-4 mr-2" aria-hidden="true" />
+                  Start a project
+                </Link>
+              </Button>
+              <Button
+                asChild
+                className="w-full bg-accent-red text-lg text-white hover:bg-accent-red/70 transition-colors duration-300"
+              >
+                <a href="/Sulav_Baral_Resume.pdf" download>
+                  <NotepadText className="size-4 mr-2" aria-hidden="true" />
                   Download CV
-                </Button>
-              </Link>
+                </a>
+              </Button>
             </div>
           </div>
         </div>

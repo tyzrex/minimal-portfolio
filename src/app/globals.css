@@ -430,3 +430,38 @@ body {
   position: sticky;
   top: calc(100svh - var(--footer-height));
 }
+
+@layer components {
+  .page-heading { @apply py-10 md:py-16 border-b; }
+  .eyebrow { @apply mb-4 text-xs uppercase tracking-[0.12em] text-muted-foreground; }
+  .back-link { @apply inline-flex items-center gap-2 text-sm text-muted-foreground mb-8 hover:text-accent-red; }
+}
+
+:focus-visible { outline: 2px solid #d5211b; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.site-menu::backdrop {
+  background: linear-gradient(to left, rgb(0 0 0 / .38), rgb(0 0 0 / .12));
+  backdrop-filter: blur(2px);
+}
+
+.basketball-net-swish {
+  transform-origin: 155px 210px;
+  animation: basketball-net-swish 850ms ease-out;
+}
+@keyframes basketball-net-swish {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  25% { transform: skewX(-4deg) scaleY(1.16); }
+  50% { transform: skewX(3deg) scaleY(.97); }
+  75% { transform: skewX(-1.5deg) scaleY(1.03); }
+}
+
+[data-brand-panel]:has([data-court-open="true"]) .hero-spotify { visibility: hidden; pointer-events: none; }

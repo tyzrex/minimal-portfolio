@@ -15,7 +15,7 @@ import MaxWidthWrapper from "@/components/wrappers/max-width-wrapper";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main id="main-content" tabIndex={-1} className="min-h-screen">
       <MaxWidthWrapper>
         <section id="hero">
           <HeroSection />
