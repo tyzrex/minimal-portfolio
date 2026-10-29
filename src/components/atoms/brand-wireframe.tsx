@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import BasketballGame from "./basketball-game";
 import geometry from "@/content/brand-geometry.json";
 
@@ -17,6 +17,7 @@ function weave(contour: number[][]) {
 const letterWeaves=geometry.contours.slice(0,geometry.dotIndex).map(weave);
 const initial = { yaw: -18, pitch: 12 };
 export default function BrandWireframe() {
+  const faceGradientId = `brand-face-${useId().replace(/:/g, "")}`;
   const [view, setView] = useState(initial);
   const [courtOpen, setCourtOpen] = useState(false);
   const [outline, setOutline] = useState(false);
@@ -59,23 +60,29 @@ export default function BrandWireframe() {
         onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
       >
         <svg viewBox="-80 -160 800 640" className={`w-full h-auto overflow-visible ${courtOpen ? "opacity-[.08]" : ""}`} aria-hidden="true">
-          <g transform="translate(0 -80)" fill="none" stroke="currentColor" strokeLinejoin="round">
+          <defs>
+            <linearGradient id={faceGradientId} gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="400">
+              <stop stopColor="var(--brand-face-top)" />
+              <stop offset="1" stopColor="var(--brand-face-bottom)" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(0 -80)" className="brand-monogram" fill="none" stroke="currentColor" strokeLinejoin="round">
             {[[[-285, -35], [-330, 0], [-285, 35]], [[285, -35], [330, 0], [285, 35]], [[272, -50], [250, 50]]].flatMap((points, i) => points.slice(0, -1).map((a, j) => {
               const b = points[j + 1], length = Math.hypot(b[0]-a[0], b[1]-a[1]);
               const nx = -(b[1]-a[1])/length*7, ny = (b[0]-a[0])/length*7;
               const polygon = [[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
               const path = (z: number) => `M${polygon.map(p=>project(p,z)).join("L")}Z`;
               return <g key={`${i}-${j}`}>
-                <path d={path(36)} className="text-accent-red" strokeWidth="1" opacity=".45" />
-                <path d={mesh(weave(polygon))} className="text-accent-red" strokeWidth=".45" opacity=".4" />
-                <path d={path(-36)} fill={outline ? "none" : "currentColor"} strokeWidth="1.2" />
+                <path d={path(36)} className="brand-wire" strokeWidth="1" opacity=".45" />
+                <path d={mesh(weave(polygon))} className="brand-wire" strokeWidth=".45" opacity=".4" />
+                <path d={path(-36)} fill={outline ? "none" : `url(#${faceGradientId})`} stroke={outline ? "currentColor" : `url(#${faceGradientId})`} strokeWidth="1.2" />
               </g>;
             }))}
-            <path d={face(36)} className="text-accent-red" strokeWidth="1" opacity=".45" />
-            <path d={face(12) + face(-12)} className="text-accent-red" strokeWidth=".4" opacity=".15" />
-            <path d={edges} className="text-accent-red" strokeWidth=".45" opacity={outline ? .5 : .38} />
-            <path d={face(-36)} fill={outline ? "none" : "currentColor"} fillRule="evenodd" strokeWidth="1.2" />
-            {outline && <path d={geometry.hatching.map(([a,b]) => `M${project(a,-36)}L${project(b,-36)}`).join("")} className="text-accent-red" strokeWidth=".65" opacity=".5" />}
+            <path d={face(36)} className="brand-wire" strokeWidth="1" opacity=".45" />
+            <path d={face(12) + face(-12)} className="brand-wire" strokeWidth=".4" opacity=".15" />
+            <path d={edges} className="brand-wire" strokeWidth=".45" opacity={outline ? .5 : .38} />
+            <path d={face(-36)} fill={outline ? "none" : `url(#${faceGradientId})`} stroke={outline ? "currentColor" : `url(#${faceGradientId})`} fillRule="evenodd" strokeWidth="1.2" />
+            {outline && <path d={geometry.hatching.map(([a,b]) => `M${project(a,-36)}L${project(b,-36)}`).join("")} className="brand-wire" strokeWidth=".65" opacity=".5" />}
           </g>
         </svg>
       </div>

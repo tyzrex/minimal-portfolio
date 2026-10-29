@@ -40,3 +40,18 @@ export function stepBasketball(state: BallState, dt: number): { state: BallState
   }
   return { state: { position, velocity, scored, floorHits }, hit, basket };
 }
+
+export function basketballShot(delta: BallPoint, home: BallPoint, touch = false) {
+  const position = { x: home.x + delta.x * .3, y: home.y + delta.y * .3 };
+  const velocity = { x: Math.max(-650, Math.min(650, delta.x * 3)), y: Math.max(-850, Math.min(100, delta.y * 4)) };
+  // Small touch targets need a little forgiveness, without changing rebounds.
+  if (touch && velocity.x < 0 && velocity.y < 0 && position.x > court.hoopX) {
+    const discriminant = velocity.y ** 2 - 2 * court.gravity * (position.y - court.hoopY);
+    if (discriminant > 0) {
+      const time = (-velocity.y + Math.sqrt(discriminant)) / court.gravity;
+      const miss = position.x + velocity.x * time - court.hoopX;
+      if (time > 0 && Math.abs(miss) < court.rimRadius + court.ballRadius / 2) velocity.x -= miss * .75 / time;
+    }
+  }
+  return { position, velocity };
+}

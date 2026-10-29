@@ -16,7 +16,7 @@ export default function WorkCard({
         href={`/work/${project.slug}`}
         className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-red"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
+        <div className="project-preview-surface relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
           <Image
             src={project.image}
             alt={`${project.name} — ${project.category}`}

@@ -87,7 +87,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </p>
           )}
           </div>
-          <figure className="rounded-xl border overflow-hidden bg-muted p-3 md:p-5">
+          <figure className="project-preview-frame rounded-xl border overflow-hidden bg-muted p-3 md:p-5">
             <div className="flex gap-1.5 pb-3" aria-hidden="true"><span className="size-1.5 rounded-full bg-accent-red" /><span className="size-1.5 rounded-full bg-muted-foreground/30" /><span className="size-1.5 rounded-full bg-muted-foreground/30" /></div>
             <Image src={project.image} alt={`${project.name} preview`} width={1440} height={1000} priority sizes="(min-width: 1024px) 45vw, 90vw" className="w-full h-auto rounded border" />
           </figure>
