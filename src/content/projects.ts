@@ -5,6 +5,7 @@ export type Project = {
   category: string;
   summary: string;
   image: string;
+  imagePosition?: string;
   images: string[];
   imageCaptions?: string[];
   stack: string[];
@@ -22,9 +23,10 @@ export const projects: Project[] = [
     name: "Poison Jeans",
     category: "Fashion catalogue & store locator",
     summary: "A clothing catalogue that connects product discovery with finding a nearby Poison Jeans store.",
-    image: "/images/featured/poison-jeans-home.webp",
-    images: ["/images/featured/poison-jeans-home.webp", "/images/featured/poison-jeans-product.webp", "/images/featured/poison-jeans-catalogue.webp"],
-    imageCaptions: ["Homepage — campaign imagery and the brand introduction.", "Product detail — photography, sizes, and colour options.", "Catalogue — category, colour, and size filters for browsing the collection."],
+    image: "/images/featured/poison-jeans-current.webp",
+    imagePosition: "left top",
+    images: ["/images/featured/poison-jeans-current.webp", "/images/featured/poison-jeans-product.webp", "/images/featured/poison-jeans-catalogue.webp"],
+    imageCaptions: ["Current Poison Jeans homepage screenshot from DITSA’s updated project showcase.", "Product detail — photography, sizes, and colour options.", "Catalogue — category, colour, and size filters for browsing the collection."],
     stack: [],
     live: "https://poisonjeans.com.np",
     overview: "Poison Jeans brings its clothing range and physical stores into one browsing experience. Visitors can explore categories, inspect individual products and their available sizes and colours, save items to a wishlist, and locate an outlet. Large campaign imagery introduces the brand, while the catalogue and store directory give visitors clear next steps.",
@@ -36,9 +38,10 @@ export const projects: Project[] = [
     name: "DOCS Foundation Nepal",
     category: "Nonprofit website",
     summary: "A public-facing website explaining the foundation’s work with children and ways to get involved.",
-    image: "/images/featured/docs-foundation-home.webp",
-    images: ["/images/featured/docs-foundation-home.webp", "/images/featured/docs-foundation-about.webp", "/images/featured/docs-foundation-mission.webp"],
-    imageCaptions: ["Homepage — introducing the foundation and its mission.", "About — the organisation’s background and areas of work.", "Mission — explaining guardianship, healthcare, education, and rehabilitation."],
+    image: "/images/featured/docs-foundation-current.webp",
+    imagePosition: "left top",
+    images: ["/images/featured/docs-foundation-current.webp", "/images/featured/docs-foundation-about.webp", "/images/featured/docs-foundation-mission.webp"],
+    imageCaptions: ["Current DOCS Foundation homepage screenshot from DITSA’s updated project showcase.", "About — the organisation’s background and areas of work.", "Mission — explaining guardianship, healthcare, education, and rehabilitation."],
     stack: [],
     live: "https://docsfnepal.org",
     overview: "DOCS Foundation Nepal’s website introduces its work in child protection, education, healthcare, and care. The page structure connects the organisation’s background with information for potential supporters. Visitors can learn about its mission, read common questions, and find donation, volunteering, and contact routes.",
@@ -54,7 +57,7 @@ export const projects: Project[] = [
       "University discovery and application tracking for Nepali students applying to Germany.",
     image: "/images/featured/merouniversitat.webp",
     images: ["/images/featured/merouniversitat.webp"],
-    stack: [],
+    stack: ["Next.js", "shadcn/ui", "PostgreSQL"],
     live: "https://merouniversitat.sulavbaral.com.np",
     overview:
       "Applying to universities involves comparing programmes, gathering documents, and following different application timelines. MeroUniversität brings discovery, community information, and application organisation into one place for Nepali students planning to study in Germany.",
@@ -120,25 +123,21 @@ export const projects: Project[] = [
     slug: "ditsa-technologies",
     kind: "client",
     name: "DITSA Technologies",
-    category: "Business website",
+    category: "Company website",
     summary:
-      "A company website presenting software services, the team, and ways to get in touch.",
-    image: "/images/featured/ditsa-1.jpg",
-    images: [
-      "/images/featured/ditsa-1.jpg",
-      "/images/featured/ditsa-2.jpg",
-      "/images/featured/ditsa-3.jpg",
-      "/images/featured/ditsa-4.jpg",
-    ],
+      "An updated company website presenting DITSA’s digital services, selected work, and enquiry options.",
+    image: "/images/featured/ditsa-current.webp",
+    images: ["/images/featured/ditsa-current.webp"],
+    imageCaptions: ["Current DITSA homepage screenshot."],
     stack: ["Next.js", "Tailwind CSS", "Framer Motion"],
     live: "https://ditsa.com.np",
     overview:
-      "DITSA Technologies provides software development and IT services. Its website introduces the company and makes its services, team information, and contact options accessible across screen sizes.",
+      "DITSA Technology’s updated website presents the company as a digital growth partner. It brings together its digital marketing, website development, app and software development, and AI and data analytics services, alongside selected client projects and clear enquiry routes.",
     features: [
-      "A company introduction and service overview.",
-      "Team and contact sections within a consistent visual system.",
-      "Responsive layouts built with Tailwind CSS.",
-      "Interface transitions using Framer Motion.",
+      "An updated company introduction and digital services overview.",
+      "Selected client work, including DOCS Foundation Nepal and Poison Jeans.",
+      "Dedicated service information for websites, apps, software, marketing, and data analytics.",
+      "Contact and quote routes for prospective clients.",
     ],
   },
   {
@@ -234,9 +233,76 @@ export const projects: Project[] = [
       "A Next.js frontend alongside NestJS and Python services.",
     ],
   },
+  {
+    slug: "digital-scavenger-hunt",
+    kind: "personal",
+    name: "Digital Scavenger Hunt",
+    category: "Interactive event game",
+    summary:
+      "A QR-based campus scavenger hunt for TEDx Maitighar, built around clues and competitive rounds.",
+    image: "/images/scanvenger.png",
+    images: ["/images/scanvenger.png"],
+    stack: ["Next.js", "Tailwind CSS", "PostgreSQL", "Vercel"],
+    overview:
+      "A digital scavenger hunt created for TEDx Maitighar in collaboration with Prime IT Club. Participants scanned QR codes placed around the college, used each clue to progress, and competed through three rounds to finish first.",
+    features: [
+      "QR-based clues placed around the college premises.",
+      "Three competitive rounds with a clear progression.",
+      "A digital event activity designed to make participation playful.",
+    ],
+  },
+  {
+    slug: "hackaverse-genesis-landing",
+    kind: "personal",
+    name: "Hackaverse Genesis Landing",
+    category: "Event landing page",
+    summary:
+      "A branded landing page introducing Hackaverse Genesis and guiding visitors to event registration.",
+    image: "/images/hackaverse.png",
+    images: ["/images/hackaverse.png"],
+    stack: ["React", "TypeScript", "Next.js", "Vercel"],
+    overview:
+      "The Hackaverse Genesis landing page introduced the event through its visual identity, theme, and registration links. It gave visitors a direct path to learn about the event and join its Discord community.",
+    features: [
+      "A bold event hero and visual identity.",
+      "Registration and Discord calls to action.",
+      "A responsive event introduction page.",
+    ],
+  },
+  {
+    slug: "hackaverse-2025",
+    kind: "personal",
+    name: "Hackaverse 2025",
+    category: "Hackathon website",
+    summary:
+      "The Hackaverse 2025 event site, bringing its theme, domains, highlights, FAQs, and registration together.",
+    image: "/images/hackaverse-v2.webp",
+    images: ["/images/hackaverse-v2.webp"],
+    imageCaptions: ["Hackaverse 2025 website homepage."],
+    stack: ["React", "Vite", "Tailwind CSS", "Motion"],
+    live: "https://hackaversev2.primeitclub.com/",
+    overview:
+      "The Hackaverse 2025 website presents the event theme, programme highlights, challenge domains, and frequently asked questions, with registration routes available throughout the page.",
+    features: [
+      "Event information for the “Hack the Hassle” theme.",
+      "Highlights for the presentation bootcamp, IT job fair, and mentorship.",
+      "Ten challenge domains and an event FAQ.",
+      "Registration links in the navigation and event sections.",
+    ],
+  },
 ];
 
-export const selectedProjects = projects.slice(0, 3);
+export const clientFeaturedProjects = [
+  projects.find(project => project.slug === "ditsa-technologies")!,
+  projects.find(project => project.slug === "docs-foundation-nepal")!,
+  projects.find(project => project.slug === "poison-jeans")!,
+];
 
-export const clientProjects = projects.filter(project => project.kind === "client");
-export const personalProjects = projects.filter(project => project.kind === "personal");
+export const personalFeaturedProjects = [
+  projects.find(project => project.slug === "mockstox")!,
+  projects.find(project => project.slug === "khata")!,
+  projects.find(project => project.slug === "merouniversitat")!,
+  projects.find(project => project.slug === "digital-scavenger-hunt")!,
+  projects.find(project => project.slug === "hackaverse-genesis-landing")!,
+  projects.find(project => project.slug === "hackaverse-2025")!,
+];
