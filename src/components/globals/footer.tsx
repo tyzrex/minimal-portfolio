@@ -12,13 +12,7 @@ import {
   SiGmail,
   SiGithub,
 } from "@icons-pack/react-simple-icons";
-
-const navigation = [
-  { label: "Home", href: "/#hero" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/#contact" },
-];
+import { useLocale } from "@/provider/LocaleProvider";
 
 const socials = [
   { label: "Facebook", href: "https://www.facebook.com/sulav.baral.58/", icon: SiFacebook },
@@ -29,6 +23,13 @@ const socials = [
 ];
 
 export default function Footer() {
+  const { t } = useLocale();
+  const navigation = [
+    { label: t.nav.home, href: "/#hero" },
+    { label: t.nav.work, href: "/work" },
+    { label: t.nav.about, href: "/about" },
+    { label: t.nav.contact, href: "/#contact" },
+  ];
   const contentRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -71,9 +72,9 @@ export default function Footer() {
                   <span className="text-accent-red">.</span>
                 </p>
 
-                <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-8 text-lg">
+                <nav aria-label={t.nav.footerAria} className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-8 text-lg">
                   {navigation.map(({ label, href }) => (
-                    <Link key={label} href={href} className="rounded-sm hover:text-accent-red transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <Link key={href} href={href} className="rounded-sm hover:text-accent-red transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                       {label}
                     </Link>
                   ))}
@@ -89,12 +90,31 @@ export default function Footer() {
               </div>
 
               <div className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-t border-white/10 pt-5 text-xs text-white/50 sm:justify-between">
-                <p>© {new Date().getFullYear()} Sulav Baral</p>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                  <p>© {new Date().getFullYear()} Sulav Baral</p>
+                  <nav
+                    aria-label={t.nav.legalAria}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 text-white/70"
+                  >
+                    <Link
+                      href="/privacy"
+                      className="rounded-sm hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    >
+                      {t.nav.privacy}
+                    </Link>
+                    <Link
+                      href="/imprint"
+                      className="rounded-sm hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    >
+                      {t.nav.imprint}
+                    </Link>
+                  </nav>
+                </div>
                 <Link href="#" onClick={(event) => {
                   event.preventDefault();
                   window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
                 }} className="inline-flex items-center gap-1.5 rounded-sm text-white/70 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                  Back to top <ArrowUp aria-hidden="true" className="size-3.5" />
+                  {t.nav.backToTop} <ArrowUp aria-hidden="true" className="size-3.5" />
                 </Link>
               </div>
             </MaxWidthWrapper>

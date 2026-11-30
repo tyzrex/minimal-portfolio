@@ -13,6 +13,7 @@ export default function ColorModeProvider({
       defaultTheme="light"
       enableSystem={true}
       storageKey="theme"
+      disableTransitionOnChange
     >
       {children}
     </ThemeProvider>

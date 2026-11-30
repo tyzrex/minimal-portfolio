@@ -2,26 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useLocale } from "@/provider/LocaleProvider";
 
-const places = [
-  {
-    city: "Ilmenau",
-    country: "Germany",
-    flag: "/images/flags/de.svg",
-    note: "Current",
-    zone: "Europe/Berlin",
-  },
-  {
-    city: "Kathmandu",
-    country: "Nepal",
-    flag: "/images/flags/np.svg",
-    note: "Home",
-    zone: "Asia/Kathmandu",
-  },
-];
-
-function formatTime(date: Date, timeZone: string) {
-  return new Intl.DateTimeFormat("en-GB", {
+function formatTime(date: Date, timeZone: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", {
     timeZone,
     hour: "2-digit",
     minute: "2-digit",
@@ -30,7 +14,25 @@ function formatTime(date: Date, timeZone: string) {
 }
 
 export default function PlaceClocks() {
+  const { locale, t } = useLocale();
   const [now, setNow] = useState<Date | null>(null);
+
+  const places = [
+    {
+      city: t.clocks.ilmenau.city,
+      country: t.clocks.ilmenau.country,
+      flag: "/images/flags/de.svg",
+      note: t.clocks.ilmenau.note,
+      zone: "Europe/Berlin",
+    },
+    {
+      city: t.clocks.kathmandu.city,
+      country: t.clocks.kathmandu.country,
+      flag: "/images/flags/np.svg",
+      note: t.clocks.kathmandu.note,
+      zone: "Asia/Kathmandu",
+    },
+  ];
 
   useEffect(() => {
     const update = () => setNow(new Date());
@@ -41,7 +43,7 @@ export default function PlaceClocks() {
 
   return (
     <div
-      aria-label="Local times in Ilmenau and Kathmandu"
+      aria-label={t.clocks.ariaLabel}
       className="mt-6 w-full border-y border-border py-3 sm:mt-7 sm:py-4"
     >
       <p className="mb-3 text-xs font-medium tracking-wide text-muted-foreground">
@@ -76,7 +78,7 @@ export default function PlaceClocks() {
               aria-live="off"
             >
               <time dateTime={now?.toISOString()}>
-                {now ? formatTime(now, place.zone) : "--:--"}
+                {now ? formatTime(now, place.zone, locale) : "--:--"}
               </time>
             </p>
           </div>

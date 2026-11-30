@@ -1,5 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Loader2, Mail, MapPin, Clock } from "lucide-react";
 import { SiGithub, SiLinkedin } from "@icons-pack/react-simple-icons";
 import { validateContact } from "@/lib/contact";
@@ -16,9 +17,11 @@ import {
   CardTitle,
   CardDescription,
 } from "../ui/card";
+import { useLocale } from "@/provider/LocaleProvider";
 
 const initial = { name: "", email: "", subject: "", message: "", website: "" };
 export default function ContactSection() {
+  const { locale, t } = useLocale();
   const [data, setData] = useState(initial);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [pending, setPending] = useState(false);
@@ -52,7 +55,7 @@ export default function ContactSection() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (pending) return;
-    const validation = validateContact(data);
+    const validation = validateContact(data, locale);
     if (!validation.ok) {
       setErrors(validation.errors);
       const first = Object.keys(validation.errors)[0];
@@ -66,14 +69,13 @@ export default function ContactSection() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, locale }),
       });
       const body = await response.json();
       if (!response.ok) {
         setErrors(body.fields || {});
         throw new Error(
-          body.error ||
-            "Your message could not be sent. Please email me directly.",
+          body.error || t.contact.genericError,
         );
       }
       setStatus({ type: "success", message: body.message });
@@ -82,9 +84,7 @@ export default function ContactSection() {
       setStatus({
         type: "error",
         message:
-          error instanceof Error
-            ? error.message
-            : "Your message could not be sent. Please email me directly.",
+          error instanceof Error ? error.message : t.contact.genericError,
       });
     } finally {
       setPending(false);
@@ -101,21 +101,19 @@ export default function ContactSection() {
     ) : null;
   return (
     <SectionWrapper>
-      <SectionHeader title="get in touch" />
+      <SectionHeader title={t.contact.title} />
       <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
         <Card className="min-w-0 dark:bg-transparent">
           <CardContent className="flex h-full flex-col p-6 md:p-8">
             <Badge className="mb-6 w-fit border-green-300 bg-green-100 text-green-800 dark:border-green-700 dark:bg-green-900 dark:text-green-200">
               <span className="mr-2 size-2 rounded-full bg-green-500" />
-              Available for Freelance Projects
+              {t.contact.badge}
             </Badge>
             <h3 className="mb-2 text-lg font-semibold leading-snug md:text-xl">
-              Tell me what you&apos;re building.
+              {t.contact.introHeading}
             </h3>
             <p className="max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
-              Share the goal, what you need help with, and any timeline you have
-              in mind. A rough budget is useful if you have one; you don&apos;t
-              need a finished brief to start a conversation.
+              {t.contact.introBody}
             </p>
             <div className="mt-7 space-y-5">
             <div className="flex items-center gap-4">
@@ -123,7 +121,7 @@ export default function ContactSection() {
                 <Mail className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="text-[13px] font-semibold">Email</p>
+                <p className="text-[13px] font-semibold">{t.contact.emailLabel}</p>
                 <a
                   href="mailto:sulavbaral58@gmail.com"
                   className="break-all text-sm leading-relaxed hover:text-accent-red"
@@ -137,10 +135,10 @@ export default function ContactSection() {
                 <MapPin className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[13px] font-semibold">Location</p>
-                <p className="text-sm leading-relaxed">Ilmenau, Germany</p>
+                <p className="text-[13px] font-semibold">{t.contact.locationLabel}</p>
+                <p className="text-sm leading-relaxed">{t.contact.locationCity}</p>
                 <p className="text-xs text-muted-foreground">
-                  From Kathmandu, Nepal
+                  {t.contact.locationOrigin}
                 </p>
               </div>
             </div>
@@ -149,8 +147,8 @@ export default function ContactSection() {
                 <Clock className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[13px] font-semibold">Response time</p>
-                <p className="text-sm leading-relaxed">Usually within 24 hours</p>
+                <p className="text-[13px] font-semibold">{t.contact.responseLabel}</p>
+                <p className="text-sm leading-relaxed">{t.contact.responseValue}</p>
               </div>
             </div>
           </div>
@@ -162,7 +160,7 @@ export default function ContactSection() {
               className="inline-flex gap-2 items-center hover:text-foreground"
             >
               <SiGithub size={16} aria-hidden="true" /> GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only"> {t.common.opensInNewTab}</span>
             </a>
             <a
               href="https://www.linkedin.com/in/sulav-baral/"
@@ -171,16 +169,16 @@ export default function ContactSection() {
               className="inline-flex gap-2 items-center hover:text-foreground"
             >
               <SiLinkedin size={16} aria-hidden="true" /> LinkedIn
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only"> {t.common.opensInNewTab}</span>
             </a>
             </div>
           </CardContent>
         </Card>
         <Card className="min-w-0 dark:bg-transparent">
           <CardHeader>
-            <CardTitle className="text-lg leading-snug md:text-xl">Send me a message</CardTitle>
+            <CardTitle className="text-lg leading-snug md:text-xl">{t.contact.formTitle}</CardTitle>
             <CardDescription className="text-sm leading-relaxed md:text-base">
-              Tell me a little about the project and how to reach you.
+              {t.contact.formDescription}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -189,16 +187,15 @@ export default function ContactSection() {
                 role="status"
                 className="mb-6 rounded-lg border p-4 text-sm text-muted-foreground"
               >
-                The form is unavailable right now. Please use the email link to
-                contact me directly.
+                {t.contact.unavailableNotice}
               </p>
             )}
             <form ref={form} onSubmit={submit} className="space-y-5" noValidate>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="contact-name" className="block text-sm mb-2">
-                    Name{" "}
-                    <span className="text-muted-foreground">(required)</span>
+                    {t.contact.nameLabel}{" "}
+                    <span className="text-muted-foreground">{t.contact.required}</span>
                   </label>
                   <Input
                     id="contact-name"
@@ -216,8 +213,8 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <label htmlFor="contact-email" className="block text-sm mb-2">
-                    Email{" "}
-                    <span className="text-muted-foreground">(required)</span>
+                    {t.contact.emailFieldLabel}{" "}
+                    <span className="text-muted-foreground">{t.contact.required}</span>
                   </label>
                   <Input
                     id="contact-email"
@@ -237,8 +234,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <label htmlFor="contact-subject" className="block text-sm mb-2">
-                  Project or subject{" "}
-                  <span className="text-muted-foreground">(required)</span>
+                  {t.contact.subjectLabel}{" "}
+                  <span className="text-muted-foreground">{t.contact.required}</span>
                 </label>
                 <Input
                   id="contact-subject"
@@ -257,8 +254,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <label htmlFor="contact-message" className="block text-sm mb-2">
-                  What do you need help with?{" "}
-                  <span className="text-muted-foreground">(required)</span>
+                  {t.contact.messageLabel}{" "}
+                  <span className="text-muted-foreground">{t.contact.required}</span>
                 </label>
                 <Textarea
                   id="contact-message"
@@ -279,13 +276,12 @@ export default function ContactSection() {
                   id="message-hint"
                   className="mt-2 text-xs text-muted-foreground"
                 >
-                  A short description, timeline, and links to any references are
-                  helpful.
+                  {t.contact.messageHint}
                 </p>
                 {fieldError("message")}
               </div>
               <div hidden aria-hidden="true">
-                <label htmlFor="contact-website">Leave this field blank</label>
+                <label htmlFor="contact-website">{t.contact.honeypotLabel}</label>
                 <input
                   id="contact-website"
                   name="website"
@@ -296,8 +292,14 @@ export default function ContactSection() {
                 />
               </div>
               <p className="text-xs text-muted-foreground">
-                Your details are used to respond to this enquiry. They
-                aren&apos;t published on the site.
+                {t.contact.privacyNoteBeforeLink}
+                <Link
+                  href="/privacy"
+                  className="underline underline-offset-4 hover:text-accent-red"
+                >
+                  {t.contact.privacyLinkLabel}
+                </Link>
+                {t.contact.privacyNoteAfterLink}
               </p>
               {status && (
                 <p
@@ -318,12 +320,12 @@ export default function ContactSection() {
                       className="mr-2 size-4 animate-spin"
                       aria-hidden="true"
                     />
-                    Sending…
+                    {t.contact.sending}
                   </>
                 ) : available === null ? (
-                  "Checking form…"
+                  t.contact.checking
                 ) : (
-                  "Send enquiry"
+                  t.contact.submit
                 )}
               </Button>
             </form>

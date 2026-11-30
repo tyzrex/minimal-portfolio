@@ -3,10 +3,21 @@ import BasketballConfetti from "./basketball-confetti";
 import BasketballNet from "./basketball-net";
 import { court, stepBasketball, basketballShot, type BallState } from "@/lib/basketball";
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/provider/LocaleProvider";
 
 type Point = { x: number; y: number };
+type MessageKey =
+  | "initialMessage"
+  | "trickShot"
+  | "threeBaskets"
+  | "swish"
+  | "offRim"
+  | "offGlass"
+  | "missHint"
+  | "dragAimHint";
 const gravity = court.gravity;
 export default function BasketballGame({ home, onActiveChange }: { home: Point; onActiveChange: (active: boolean) => void }) {
+  const { t } = useLocale();
   const [hitRadius, setHitRadius] = useState(29);
   const [ball, setBall] = useState<Point | null>(null);
   const [touchAim, setTouchAim] = useState(false);
@@ -18,7 +29,7 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
   const [throughNet, setThroughNet] = useState(false);
   const [flying, setFlying] = useState(false);
   const [look, setLook] = useState({x:0,y:0});
-  const [message, setMessage] = useState("Drag the basketball to shoot.");
+  const [messageKey, setMessageKey] = useState<MessageKey>("initialMessage");
   const svg = useRef<SVGSVGElement>(null);
   const frame = useRef(0);
   const drag = useRef<(Point & { pointerId: number; clientX: number; clientY: number }) | null>(null);
@@ -65,17 +76,17 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
         if (!state.scored && ["board", "rim", "edge"].includes(result.hit ?? "")) trickShot = true;
         if (result.basket) {
           setThroughNet(true); setScore(score + 1);
-          const text = trickShot ? "Trick shot!" : score + 1 === 3 ? "Three baskets. Nice shooting!" : "Swish. Nice shot!";
-          setMessage(text);
-          if (trickShot || score + 1 === 3) setCelebration({ text, id: Date.now() });
+          const key: MessageKey = trickShot ? "trickShot" : score + 1 === 3 ? "threeBaskets" : "swish";
+          setMessageKey(key);
+          if (trickShot || score + 1 === 3) setCelebration({ text: t.basketball[key], id: Date.now() });
         }
-        else if (result.hit === "rim" && !state.scored) setMessage("Off the rim.");
-        else if (result.hit === "board" && !state.scored) setMessage("Off the glass…");
+        else if (result.hit === "rim" && !state.scored) setMessageKey("offRim");
+        else if (result.hit === "board" && !state.scored) setMessageKey("offGlass");
       }
       setBall(state.position);
       if (state.floorHits >= 3 || elapsed > 7 || state.position.x > 740 || state.position.x < -100) {
         setFlying(false); setThroughNet(false); setBall(null);
-        if (!state.scored) setMessage("Aim up and left. The dotted arc shows your shot.");
+        if (!state.scored) setMessageKey("missHint");
         return;
       }
       frame.current = requestAnimationFrame(step);
@@ -96,7 +107,7 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
     return points.join(" ");
   })();
   return <>
-    <svg ref={svg} viewBox="-80 -160 800 640" className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden touch-none select-none" data-lenis-prevent-touch aria-label="Interactive basketball">
+    <svg ref={svg} viewBox="-80 -160 800 640" className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden touch-none select-none" data-lenis-prevent-touch aria-label={t.basketball.svgAria}>
       <defs><radialGradient id="brand-ball" cx="30%" cy="25%"><stop stopColor="var(--brand-ball-highlight)"/><stop offset=".65" stopColor="var(--brand-ball-mid)"/><stop offset="1" stopColor="var(--brand-ball-shadow)"/></radialGradient></defs>
       {active && <g>
         <path d="M-20 440L105 270H420L650 440Z" fill="currentColor" opacity=".025" stroke="currentColor"/>
@@ -114,11 +125,11 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
         <ellipse cx="155" cy="213" rx="46" ry="13" stroke="#8d211a" strokeWidth="5" fill="none" />
         <ellipse cx="155" cy="210" rx="46" ry="13" stroke="var(--court-rim)" strokeWidth="4" fill="none" />
         </g>
-        <text x="340" y="70" fill="currentColor" fontSize="14">{score} / {shots} scored</text>
+        <text x="340" y="70" fill="currentColor" fontSize="14">{score} / {shots} {t.basketball.scoredSuffix}</text>
       </g>}
       {velocity && <polyline data-trajectory points={trajectory} fill="none" stroke="currentColor" strokeWidth="2" opacity=".4" strokeDasharray="2 8" strokeLinecap="round"/>}
       {active && <ellipse cx={current.x} cy="429" rx={Math.max(7,25-(429-current.y)*.035)} ry="4" fill="currentColor" opacity=".1"/>}
-      <g role="button" tabIndex={flying || finished ? -1 : 0} aria-label="Basketball. Drag up and left and release to shoot. Press Enter for a shot."
+      <g role="button" tabIndex={flying || finished ? -1 : 0} aria-label={t.basketball.buttonAria}
         className="pointer-events-auto cursor-grab active:cursor-grabbing touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();const vy=-Math.sqrt(2*gravity*Math.max(0,current.y-court.hoopY)+gravity*90); const t=(-vy+Math.sqrt(vy*vy-2*gravity*(current.y-court.hoopY)))/gravity;throwBall({x:(court.hoopX-current.x)/t,y:vy},current);}}}
         onContextMenu={event => event.preventDefault()}
@@ -178,9 +189,9 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
       <BasketballConfetti />
     </div>}
     {active && <div className="absolute bottom-0 inset-x-0 flex flex-wrap justify-center gap-3 text-xs text-muted-foreground bg-background/90 px-4 py-3">
-      <p role="status">{finished ? `${score} out of 5.` : message}</p>
-      {finished && <button onClick={()=>{setScore(0);setShots(0);setBall(null);setMessage('Drag up and left to aim.');}} className="underline underline-offset-4">Play again</button>}
-      <button onClick={()=>{cancelAnimationFrame(frame.current);setCelebration(null);setActive(false);setFlying(false);setBall(null);setAim(null);setScore(0);setShots(0);}} className="underline underline-offset-4">Close court</button>
+      <p role="status">{finished ? `${score} ${t.basketball.outOfFive}` : t.basketball[messageKey]}</p>
+      {finished && <button onClick={()=>{setScore(0);setShots(0);setBall(null);setMessageKey("dragAimHint");}} className="underline underline-offset-4">{t.basketball.playAgain}</button>}
+      <button onClick={()=>{cancelAnimationFrame(frame.current);setCelebration(null);setActive(false);setFlying(false);setBall(null);setAim(null);setScore(0);setShots(0);}} className="underline underline-offset-4">{t.basketball.closeCourt}</button>
     </div>}
   </>;
 }

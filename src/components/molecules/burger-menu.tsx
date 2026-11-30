@@ -2,8 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import NavMenu from "./nav-menu";
+import { useLocale } from "@/provider/LocaleProvider";
 
 export default function BurgerMenu() {
+  const { t } = useLocale();
   const [isActive, setIsActive] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const previouslyOpen = useRef(false);
@@ -19,7 +21,7 @@ export default function BurgerMenu() {
       <button
         ref={trigger}
         type="button"
-        aria-label="Open navigation"
+        aria-label={t.nav.openNavigation}
         aria-expanded={isActive}
         aria-controls="sidebar-navigation"
         onClick={() => setIsActive(true)}
