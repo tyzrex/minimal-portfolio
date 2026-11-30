@@ -35,7 +35,7 @@ export default function Home() {
 
         <div className="py-10 border-b">
           <VelocityScroll
-            text="passionate about creating exceptional user experiences"
+            text="building useful software from interface to infrastructure"
             default_velocity={2}
             className="hero-typography py-2"
           />

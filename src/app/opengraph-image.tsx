@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const runtime = "nodejs";
-export const alt = "Sulav Baral — Frontend developer in Kathmandu";
+export const alt = "Sulav Baral — Software engineer from Kathmandu, based in Ilmenau";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default async function OpenGraphImage() {
             marginTop: 18,
           }}
         >
-          Frontend developer · Kathmandu, Nepal
+          Software engineer · Ilmenau, Germany / Kathmandu, Nepal
         </div>
       </div>
       <div
@@ -57,7 +57,7 @@ export default async function OpenGraphImage() {
           paddingTop: 24,
         }}
       >
-        <span>React / Next.js / TypeScript</span>
+        <span>Web applications / APIs / TypeScript</span>
         <span>sulavbaral.com.np</span>
       </div>
     </div>,

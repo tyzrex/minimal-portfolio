@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sulav Baral is a frontend developer in Kathmandu working with React and Next.js. Experience, education, and tools.",
+    "Sulav Baral is a software engineer from Kathmandu, now based in Ilmenau, Germany, pursuing a Master's in Data Science at TU Ilmenau.",
   alternates: { canonical: "/about" },
 };
 export default function AboutPage() {
@@ -18,20 +18,23 @@ export default function AboutPage() {
     <main id="main-content" tabIndex={-1}>
       <MaxWidthWrapper>
         <header className="page-heading">
-          <p className="eyebrow">Kathmandu, Nepal</p>
+          <p className="eyebrow">Ilmenau, Germany · Kathmandu, Nepal</p>
           <h1 className="hero-typography">
             About Sulav<span className="text-accent-red">.</span>
           </h1>
           <div className="mt-6 max-w-2xl space-y-5 section-p-typography">
             <p>
-              I&apos;m a frontend developer with experience building React and
-              Next.js websites and applications. My work includes business
-              websites, dashboards, and personal tools.
+              I&apos;m a software engineer from Kathmandu, Nepal, now based in
+              Ilmenau, Germany. I build web applications and products across
+              the stack, including business websites, dashboards, and personal
+              tools.
             </p>
             <p>
-              I studied computer science at Prime College and have worked in
-              frontend roles since 2023. I currently work as an Associate
-              Software Engineer at Hamro Patro and take on freelance projects.
+              I&apos;m pursuing a Master&apos;s in Data Science at TU Ilmenau,
+              building on my computer science degree from Prime College. I&apos;ve
+              worked in software development since 2023 and most recently was
+              an Associate Software Engineer at Hamro Patro, where I worked
+              until November 4, 2026. I also take on freelance projects.
             </p>
             <p>
               Outside development, I take photographs on my phone and camera.

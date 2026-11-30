@@ -26,16 +26,16 @@ const avertaBold = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sulavbaral.com.np"),
-  title: { default: "Sulav Baral — Frontend Developer", template: "%s | Sulav Baral" },
-  description: "Frontend developer in Kathmandu building React and Next.js websites and applications. Explore selected work and get in touch about a project.",
+  title: { default: "Sulav Baral — Software Engineer", template: "%s | Sulav Baral" },
+  description: "Software engineer from Kathmandu, now based in Ilmenau, Germany, pursuing a Master's in Data Science at TU Ilmenau and building web applications and products.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website", locale: "en_US", siteName: "Sulav Baral", url: "/",
-    title: "Sulav Baral — Frontend Developer",
-    description: "Websites and applications, built in Kathmandu. Selected work, background, and contact.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sulav Baral — Frontend Developer" }],
+    title: "Sulav Baral — Software Engineer",
+    description: "Software engineer from Kathmandu, now based in Ilmenau, Germany. Data Science Master's student at TU Ilmenau. Selected work, background, and contact.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sulav Baral — Software Engineer" }],
   },
-  twitter: { card: "summary_large_image", title: "Sulav Baral — Frontend Developer", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Sulav Baral — Software Engineer", images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
 };
 

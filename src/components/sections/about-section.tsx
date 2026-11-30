@@ -9,10 +9,12 @@ export default function AboutSection() {
         <SectionHeader title="about me" />
         <div>
           <p className="section-p-typography">
-            I&apos;m a frontend developer based in Kathmandu, with a background
-            in computer science and experience building React and Next.js
-            applications. I also take photographs, explore personal projects,
-            and work with businesses on their websites.
+            I&apos;m a software engineer from Kathmandu, Nepal, now based in
+            Ilmenau, Germany, where I&apos;m pursuing a Master&apos;s in Data
+            Science at TU Ilmenau. With a computer science background and
+            experience building web applications and products, I work across
+            the stack. I carry both places with me through photography and
+            personal projects.
           </p>
           <Link
             href="/about"
