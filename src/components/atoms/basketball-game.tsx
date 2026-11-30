@@ -159,9 +159,13 @@ export default function BasketballGame({ home, onActiveChange }: { home: Point; 
         }}>
         <g transform={`translate(${current.x} ${current.y}) rotate(${flying ? (current.x-home.x)*.5 : 0})`}>
           <circle data-ball-hit-target r={hitRadius} fill="transparent" stroke="none" pointerEvents="all" />
+          <g className={!active ? "portfolio-ball-idle" : undefined}>
           <circle r={active ? court.ballRadius : 29} fill="url(#brand-ball)" stroke="var(--brand-ball-edge)" strokeWidth="1"/>
+          <path d="M-17-20Q-7-28 5-25" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity=".42" pointerEvents="none" />
+          <circle cx="-20" cy="-15" r="1.5" fill="white" opacity=".55" pointerEvents="none" />
           <g transform={active ? "scale(.7586)" : undefined} fill="none" stroke="var(--brand-ball-seam)" strokeWidth="1.5"><path d="M-29 0H29M0-29V29M-20-21Q10 0-20 21M20-21Q-10 0 20 21"/></g>
           {!flying && [-10,10].map(x=><g key={x} transform={`translate(${x} -1)`} pointerEvents="none"><ellipse rx="6.5" ry="9" fill="var(--brand-ball-eye)"/><ellipse cx={look.x} cy={look.y} rx="3" ry="4" fill="#222"/></g>)}
+          </g>
         </g>
       </g>
       {active && throughNet && current.y > court.hoopY - court.ballRadius && current.y < court.hoopY + 90 && Math.abs(current.x-court.hoopX) < 65 && <g transform="translate(0 -118)" pointerEvents="none">

@@ -23,9 +23,11 @@ export default function BurgerMenu() {
         aria-expanded={isActive}
         aria-controls="sidebar-navigation"
         onClick={() => setIsActive(true)}
-        className="flex size-10 items-center justify-center rounded-full bg-accent-red text-white hover:bg-accent-red/90"
+        className="group flex size-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red focus-visible:ring-offset-2"
       >
-        <Menu className="size-5" aria-hidden="true" />
+        <span className="flex size-9 items-center justify-center rounded-full bg-accent-red text-white transition-colors group-hover:bg-accent-red/90">
+          <Menu className="size-4" aria-hidden="true" />
+        </span>
       </button>
       {isActive && <NavMenu onClose={close} />}
     </>

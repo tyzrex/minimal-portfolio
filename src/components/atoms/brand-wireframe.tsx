@@ -36,7 +36,7 @@ export default function BrandWireframe() {
   const mesh = (points: number[][]) => points.map((p,i)=>`M${project(p,36)}L${project(p,-36)}M${project(p,36)}L${project(points[(i+3)%points.length],-36)}`).join("");
   const edges = letterWeaves.map(mesh).join("");
   return (
-    <div data-court-open={courtOpen} className="w-full max-w-[640px] mx-auto pb-10">
+    <div data-court-open={courtOpen} className="w-full max-w-[560px] mx-auto pb-10">
       <div className="relative">
       <div
         tabIndex={courtOpen ? -1 : 0} aria-hidden={courtOpen || undefined} role="group" aria-label="Interactive sb. monogram" aria-describedby="brand-instructions"
@@ -88,12 +88,12 @@ export default function BrandWireframe() {
       </div>
       <BasketballGame onActiveChange={setCourtOpen} home={(() => {const [x,y]=project([204,109],-38).split(",").map(Number);return {x,y:y-80};})()} />
       </div>
-      {!courtOpen && <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+      <div aria-hidden={courtOpen || undefined} className={`flex min-h-5 flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-muted-foreground ${courtOpen ? "invisible pointer-events-none" : ""}`}>
         <span id="brand-instructions">Drag to turn<span className="sr-only">. Use arrow keys to rotate, Enter to reset.</span></span>
-        <button type="button" aria-pressed={outline} onClick={() => setOutline(!outline)} className="hover:text-foreground underline underline-offset-4">{outline ? "Solid" : "Outline"}</button>
+        <button type="button" tabIndex={courtOpen ? -1 : undefined} aria-pressed={outline} onClick={() => setOutline(!outline)} className="hover:text-foreground underline underline-offset-4">{outline ? "Solid" : "Outline"}</button>
         <span>Drag the ball to shoot ↗</span>
-        <button type="button" onClick={() => setView(initial)} className="hover:text-foreground">Reset view</button>
-      </div>}
+        <button type="button" tabIndex={courtOpen ? -1 : undefined} onClick={() => setView(initial)} className="hover:text-foreground">Reset view</button>
+      </div>
     </div>
   );
 }

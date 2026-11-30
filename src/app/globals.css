@@ -37,11 +37,11 @@
     --brand-face-top: #222222;
     --brand-face-bottom: #222222;
     --brand-wire: #d5211b;
-    --brand-ball-highlight: #f96843;
-    --brand-ball-mid: #df2b1e;
-    --brand-ball-shadow: #901b16;
-    --brand-ball-edge: #811a14;
-    --brand-ball-seam: #741c17;
+    --brand-ball-highlight: #f35a52;
+    --brand-ball-mid: #d5211b;
+    --brand-ball-shadow: #681a18;
+    --brand-ball-edge: #401918;
+    --brand-ball-seam: #511b19;
     --brand-ball-eye: #ffffff;
     --court-rim: #ee4935;
   }
@@ -78,11 +78,11 @@
     --brand-face-top: #e1dedb;
     --brand-face-bottom: #b5b2af;
     --brand-wire: #a64d46;
-    --brand-ball-highlight: #ce5945;
-    --brand-ball-mid: #b3372a;
-    --brand-ball-shadow: #6b241f;
-    --brand-ball-edge: #52231f;
-    --brand-ball-seam: #4d201c;
+    --brand-ball-highlight: #e65a50;
+    --brand-ball-mid: #b72c27;
+    --brand-ball-shadow: #521b1b;
+    --brand-ball-edge: #332020;
+    --brand-ball-seam: #48201f;
     --brand-ball-eye: #e6e1da;
     --court-rim: #bd5444;
     --accent-color: linear-gradient(180deg, #de443e, #ea2d27);
@@ -468,9 +468,49 @@ body {
   }
 }
 
+.site-menu {
+  transform: translateX(calc(100% + 100px));
+  transition: transform 800ms cubic-bezier(.76, 0, .24, 1);
+}
+
+.site-menu[data-visible="true"] {
+  transform: translateX(0);
+}
+
+.site-menu-item {
+  transform: translateX(80px);
+  transition: transform 800ms cubic-bezier(.76, 0, .24, 1);
+  transition-delay: calc(var(--menu-index) * 50ms);
+}
+
+.site-menu[data-visible="true"] .site-menu-item {
+  transform: translateX(0);
+}
+
+.site-menu-indicator {
+  position: absolute;
+  left: -30px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: white;
+  transform: scale(0);
+  transition: transform 300ms ease;
+}
+
+.site-menu-indicator.is-selected {
+  transform: scale(1);
+}
+
 .site-menu::backdrop {
+  opacity: 0;
   background: linear-gradient(to left, rgb(0 0 0 / .38), rgb(0 0 0 / .12));
   backdrop-filter: blur(2px);
+  transition: opacity 420ms ease-out;
+}
+
+.site-menu[data-visible="true"]::backdrop {
+  opacity: 1;
 }
 
 .basketball-net-swish {
@@ -488,6 +528,15 @@ body {
 
 .brand-wire { color: var(--brand-wire); }
 .dark .brand-monogram { color: #c9c6c3; }
+.portfolio-ball-idle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portfolio-ball-idle 3.6s ease-in-out infinite;
+}
+@keyframes portfolio-ball-idle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(5deg); }
+}
 .dark .project-preview-frame {
   background-image: linear-gradient(135deg, #1c1b1a, #111111);
   border-color: #34312f;

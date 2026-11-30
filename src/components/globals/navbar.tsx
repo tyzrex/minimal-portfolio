@@ -18,7 +18,7 @@ export default function Navbar() {
           >
             &lt;sb<span className="text-accent-red">.</span>/&gt;
           </Link>
-          <div className="flex items-center gap-3 md:gap-6">
+          <div className="flex items-center gap-3 md:gap-4">
             <nav
               aria-label="Primary navigation"
               className="hidden md:flex gap-7 mr-2 text-sm"

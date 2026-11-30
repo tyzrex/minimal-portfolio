@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -21,14 +22,34 @@ const secondary = [
 export default function NavMenu({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
   const lenis = useLenis();
+  const [visible, setVisible] = useState(false);
+  const [selectedIndicator, setSelectedIndicator] = useState(pathname);
+
+  const close = () => {
+    if (closeTimer.current !== null) return;
+    setVisible(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    // The fifth primary link has a 200ms stagger followed by its 800ms exit.
+    closeTimer.current = window.setTimeout(onClose, 1000);
+  };
+
   useEffect(() => {
     const element = dialog.current;
     const overflow = document.body.style.overflow;
     if (element && !element.open) element.showModal();
+    // Let the dialog enter the top layer before changing its transform so the
+    // browser has a real starting frame to animate from.
+    const frame = requestAnimationFrame(() => setVisible(true));
     document.body.style.overflow = "hidden";
     lenis?.stop();
     return () => {
+      cancelAnimationFrame(frame);
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
       element?.close();
       document.body.style.overflow = overflow;
       lenis?.start();
@@ -37,11 +58,12 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
   return (
     <dialog
       ref={dialog}
+      data-visible={visible || undefined}
       id="sidebar-navigation"
       aria-labelledby="navigation-title"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        close();
       }}
       onKeyDown={containDialogFocus}
       onClick={(event) => {
@@ -53,7 +75,7 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
             event.clientY < bounds.top ||
             event.clientY > bounds.bottom
           )
-            onClose();
+            close();
         }
       }}
       className="site-menu fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-[min(90vw,36rem)] max-w-none border-l bg-neutral-900 text-white p-0 dark:bg-background shadow-2xl"
@@ -69,33 +91,43 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             aria-label="Close navigation"
-            onClick={onClose}
+            onClick={close}
             className="flex size-10 items-center justify-center rounded-full bg-accent-red hover:bg-accent-red/90"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Main navigation" className="py-10 flex flex-col gap-5">
-          {primary.map((item) => (
-            <Link
+        <nav
+          aria-label="Main navigation"
+          className="site-menu-links py-10 flex flex-col gap-5"
+          onMouseLeave={() => setSelectedIndicator(pathname)}
+        >
+          {primary.map((item, index) => (
+            <div
               key={item.title}
-              href={item.href}
-              onClick={onClose}
-              aria-current={
-                item.href === "/#contact"
-                  ? undefined
-                  : (
-                        item.href === "/"
-                          ? pathname === "/"
-                          : pathname.startsWith(item.href)
-                      )
-                    ? "page"
-                    : undefined
-              }
-              className="hero-typography-normal hover:text-accent-red aria-[current=page]:text-accent-red transition-colors"
+              className="site-menu-item relative flex items-center"
+              style={{ "--menu-index": index } as CSSProperties}
+              onMouseEnter={() => setSelectedIndicator(item.href)}
             >
-              {item.title}
-            </Link>
+              <span
+                aria-hidden="true"
+                className={`site-menu-indicator${selectedIndicator === item.href ? " is-selected" : ""}`}
+              />
+              <Link
+                href={item.href}
+                onClick={close}
+                aria-current={
+                  item.href === "/#contact"
+                    ? undefined
+                    : (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
+                      ? "page"
+                      : undefined
+                }
+                className="hero-typography-normal hover:text-accent-red aria-[current=page]:text-accent-red transition-colors"
+              >
+                {item.title}
+              </Link>
+            </div>
           ))}
         </nav>
         <nav
@@ -106,7 +138,7 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
             <Link
               key={item.title}
               href={item.href}
-              onClick={onClose}
+              onClick={close}
               className="hover:text-white"
             >
               {item.title}
