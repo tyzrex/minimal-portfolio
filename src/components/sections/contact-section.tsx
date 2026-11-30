@@ -102,35 +102,31 @@ export default function ContactSection() {
   return (
     <SectionWrapper>
       <SectionHeader title="get in touch" />
-      <div className="flex flex-wrap items-center gap-3 mb-8">
-        <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 border-green-300 dark:border-green-700">
-          <span className="size-2 bg-green-500 rounded-full mr-2" />
-          Available for Freelance Projects
-        </Badge>
-        <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 border-blue-300 dark:border-blue-700">
-          Usually replies within 24 hours
-        </Badge>
-      </div>
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
-        <div className="min-w-0">
-          <h3 className="sub-section-title-typography">
-            Tell me what you&apos;re building.
-          </h3>
-          <p className="section-p-typography max-w-lg mt-4">
-            Share the goal, what you need help with, and any timeline you have
-            in mind. A rough budget is useful if you have one; you don&apos;t
-            need a finished brief to start a conversation.
-          </p>
-          <div className="space-y-6 mt-8">
+      <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+        <Card className="min-w-0 dark:bg-transparent">
+          <CardContent className="flex h-full flex-col p-6 md:p-8">
+            <Badge className="mb-6 w-fit border-green-300 bg-green-100 text-green-800 dark:border-green-700 dark:bg-green-900 dark:text-green-200">
+              <span className="mr-2 size-2 rounded-full bg-green-500" />
+              Available for Freelance Projects
+            </Badge>
+            <h3 className="mb-2 text-lg font-semibold leading-snug md:text-xl">
+              Tell me what you&apos;re building.
+            </h3>
+            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
+              Share the goal, what you need help with, and any timeline you have
+              in mind. A rough budget is useful if you have one; you don&apos;t
+              need a finished brief to start a conversation.
+            </p>
+            <div className="mt-7 space-y-5">
             <div className="flex items-center gap-4">
               <div className="size-12 shrink-0 rounded-full bg-accent-red/10 flex items-center justify-center">
                 <Mail className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="font-semibold">Email</p>
+                <p className="text-[13px] font-semibold">Email</p>
                 <a
                   href="mailto:sulavbaral58@gmail.com"
-                  className="section-p-typography break-all hover:text-accent-red"
+                  className="break-all text-sm leading-relaxed hover:text-accent-red"
                 >
                   sulavbaral58@gmail.com
                 </a>
@@ -141,8 +137,11 @@ export default function ContactSection() {
                 <MapPin className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-semibold">Location</p>
-                <p className="section-p-typography">Kathmandu, Nepal</p>
+                <p className="text-[13px] font-semibold">Location</p>
+                <p className="text-sm leading-relaxed">Ilmenau, Germany</p>
+                <p className="text-xs text-muted-foreground">
+                  From Kathmandu, Nepal
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -150,12 +149,12 @@ export default function ContactSection() {
                 <Clock className="size-5 text-accent-red" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-semibold">Response time</p>
-                <p className="section-p-typography">Usually within 24 hours</p>
+                <p className="text-[13px] font-semibold">Response time</p>
+                <p className="text-sm leading-relaxed">Usually within 24 hours</p>
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap gap-5 mt-7 text-sm text-muted-foreground">
+            <div className="mt-auto flex flex-wrap gap-5 pt-8 text-sm text-muted-foreground">
             <a
               href="https://github.com/tyzrex"
               target="_blank"
@@ -174,12 +173,13 @@ export default function ContactSection() {
               <SiLinkedin size={16} aria-hidden="true" /> LinkedIn
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </div>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
         <Card className="min-w-0 dark:bg-transparent">
           <CardHeader>
-            <CardTitle>Send me a message</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-lg leading-snug md:text-xl">Send me a message</CardTitle>
+            <CardDescription className="text-sm leading-relaxed md:text-base">
               Tell me a little about the project and how to reach you.
             </CardDescription>
           </CardHeader>
