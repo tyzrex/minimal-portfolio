@@ -21,7 +21,7 @@ export default async function GithubContributions() {
               <span className="ml-2 flex flex-col items-start">
                 <span>{"tyzrex"}</span>
                 <span className="text-sm font-thin ">
-                  Frontend Developer, Kathmandu, Nepal
+                  Software Engineer · Ilmenau, Germany
                 </span>
               </span>
             </CardTitle>

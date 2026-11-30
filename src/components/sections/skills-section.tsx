@@ -35,12 +35,10 @@ export default function SkillSection() {
               </div>
               <div className="mt-5 lg:mt-0">
                 <p className="section-p-typography">
-                  I primarily work with React and Next.js and the libraries
-                  surrounding it as my frontend tools for both personal and
-                  professional projects. I also have some experience with
-                  backend technologies like Node.js, Express, MongoDB, and
-                  PostgreSQL with a sprinkle of Flutter and Dart for mobile app
-                  development.
+                  I build web applications with TypeScript, React, and Next.js,
+                  and work with Node.js and Express for server-side features
+                  and APIs. I have also used MongoDB and PostgreSQL for data,
+                  and Flutter and Dart for mobile app development.
                 </p>
               </div>
             </div>
