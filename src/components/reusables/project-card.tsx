@@ -1,107 +1,59 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import WordBadge from "../atoms/word-badge";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import Image1 from "@/../public/images/image1.png";
-import Image2 from "@/../public/images/image2.png";
-import style from "../molecules/menu.module.scss";
-import { Button } from "../ui/button";
-import { SiGithub, SiGooglechrome } from "@icons-pack/react-simple-icons";
 
-export default function ProjectCard({
-  name = "Project Name",
-  description = "Project Description",
-  techs = ["react", "typescript", "redux", "material-ui", "flutter"],
-  image = [Image1, Image2, Image1],
-  className,
-}: {
-  name?: string;
-  description?: string;
-  techs?: string[];
-  image?: any[];
-  className?: string;
+export default function ProjectCard({ name, description, techs, image, className = "", slug, source, live }: {
+  name: string; description: string; techs: string[]; image: (string | StaticImageData)[]; className?: string; slug: string; source?: string; live?: string;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-  const sm = useTransform(scrollYProgress, [0, 1], [0, -200]);
-  const md = useTransform(scrollYProgress, [0, 1], [0, -300]);
-  const lg = useTransform(scrollYProgress, [0, 1], [0, 50]);
-
-  const images = [
-    {
-      src: image[0],
-      y: sm,
-      aspectRatio: "9/16",
-    },
-    {
-      src: image[1],
-      y: lg,
-      aspectRatio: "9/16",
-    },
-    {
-      src: image[2],
-      y: md,
-      aspectRatio: "9/16",
-    },
-  ];
-
+  const [selected, setSelected] = useState(0);
+  const article = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: article, offset: ["start end", "end start"] });
+  const back = useTransform(scrollYProgress, [0, 1], [25, -25]);
+  const left = useTransform(scrollYProgress, [0, 1], [95, -115]);
+  const right = useTransform(scrollYProgress, [0, 1], [135, -85]);
+  const offsets = [back, left, right];
   return (
-    <>
-      <div ref={containerRef}>
-        <div>
-          <div className="grid lg:grid-cols-2 gap-10">
-            <div className={className}>
-              <h3 className="sub-section-title-typography">{name}</h3>
-              <p className="section-p-typography">{description}</p>
-              <div className="mt-5 gap-2 flex flex-wrap items-center">
-                {techs.map((tech, idx) => (
-                  <WordBadge key={idx} word={tech} variant="light" />
-                ))}
-              </div>
-              <div className="flex items-start mt-5 gap-3">
-                <Button className="text-lg p-3 rounded-full ">
-                  <SiGithub size={18} />
-                </Button>
-                <Button className="text-lg p-3 rounded-full bg-accent-purple">
-                  <SiGooglechrome size={18} />
-                </Button>
-              </div>
-            </div>
-            <div
-              className="flex justify-center relative w-full overflow-hidden h-[60vh] 
-            bg-gradient-to-b from-accent-blue to-accent-purple dark:bg-none dark:text-white
-            rounded-2xl"
-            >
-              {images.map(({ src, y }, i) => {
-                return (
-                  <motion.div
-                    style={{ y }}
-                    key={`i_${i}`}
-                    // className="h-full object-center object-contain w-full"
-                    className={style.imageContainer}
-                  >
-                    <Image
-                      src={src}
-                      placeholder="blur"
-                      alt="image"
-                      //   fill
-                      className={
-                        "object-cover border object-center w-full h-full rounded-lg gap-10 !m-0 !p-0" +
-                        `aspect-[${images[i].aspectRatio}]`
-                      }
-                    />
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+    <article ref={article} className="grid min-w-0 items-center gap-6 lg:grid-cols-2 lg:gap-12">
+      <div className={`min-w-0 ${className}`}>
+        <h3 className="sub-section-title-typography">{name}</h3>
+        <p className="section-p-typography">{description}</p>
+        {techs.length > 0 && <div className="mt-4 flex flex-wrap gap-2">
+          {techs.map(tech => <WordBadge key={tech} word={tech} variant="light" />)}
+        </div>}
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <Link href={`/work/${slug}`} className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-accent-red">Explore project <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+          {source && <a href={source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"><Github className="size-4" aria-hidden="true" /> Source<span className="sr-only"> (opens in a new tab)</span></a>}
+          {live && <a href={live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground">Live site <ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}
         </div>
       </div>
-    </>
+      <div className="min-w-0">
+        <Link href={`/work/${slug}`} aria-label={`Explore ${name}`} className="project-preview-frame relative hidden h-[clamp(320px,34vw,460px)] overflow-hidden rounded-xl border bg-gradient-to-br from-accent-blue/60 to-accent-purple/70 dark:from-muted/60 dark:to-muted/20 lg:block">
+          {image.slice(0, 3).map((src, i) => (
+            <motion.div key={i} data-project-layer={i} style={{ y: reducedMotion ? 0 : offsets[i] }} className={`project-preview-layer absolute overflow-hidden rounded-lg border bg-background shadow-lg ${image.length === 1 ? "inset-x-[7%] top-[12%]" : i === 0 ? "left-[7%] top-[8%] z-0 w-[86%]" : i === 1 ? "-left-[4%] top-[48%] z-10 w-[68%] -rotate-3" : "-right-[3%] top-[59%] z-20 w-[55%] rotate-3"}`}>
+              <div className="relative aspect-[16/10]">
+                <Image src={src} alt={`${name} — screen ${i + 1}`} fill sizes="(min-width: 1024px) 40vw, 1px" className="object-contain object-top" />
+              </div>
+            </motion.div>
+          ))}
+        </Link>
+        <div className="lg:hidden">
+        <div className="project-preview-frame rounded-xl border bg-gradient-to-br from-accent-blue/40 to-accent-purple/50 p-3 dark:from-muted/40 dark:to-muted/10 sm:p-5">
+          <div className="mb-3 flex gap-1.5" aria-hidden="true"><span className="size-1.5 rounded-full bg-accent-red/70" /><span className="size-1.5 rounded-full bg-foreground/15" /><span className="size-1.5 rounded-full bg-foreground/15" /></div>
+          <Link href={`/work/${slug}`} className="relative block aspect-[16/10] overflow-hidden rounded-md border bg-background" aria-label={`Explore ${name}`}>
+            <Image src={image[selected]} alt={`${name} — screen ${selected + 1}`} fill sizes="(min-width: 1024px) 43vw, 85vw" className="object-contain object-top" />
+          </Link>
+        </div>
+        {image.length > 1 && <div className="mt-3 flex gap-2" role="group" aria-label={`${name} preview screens`}>
+          {image.map((src, i) => <button key={i} type="button" onClick={() => setSelected(i)} aria-pressed={selected === i} aria-label={`Show ${name} screen ${i + 1}`} className={`relative aspect-[16/10] w-16 overflow-hidden rounded border bg-muted sm:w-20 ${selected === i ? "border-accent-red ring-1 ring-accent-red" : "opacity-60 hover:opacity-100"}`}><Image src={src} alt="" fill sizes="80px" className="object-cover object-top" /></button>)}
+        </div>}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1,121 +1,112 @@
 import { type NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import {
+  contactEmail,
+  createRateLimiter,
+  validateContact,
+} from "@/lib/contact";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+const allowRequest = createRateLimiter();
+const configured = () =>
+  Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+const failure = (error: string, status: number, extra = {}) =>
+  NextResponse.json(
+    { error, ...extra },
+    { status, headers: { "Cache-Control": "no-store" } },
+  );
+
+export function GET() {
+  return NextResponse.json(
+    { available: configured() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin)
+    return failure(
+      "Please send your enquiry from the contact form on this site.",
+      403,
+    );
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return failure("Please send the form as JSON.", 415);
+  if (Number(request.headers.get("content-length")) > 32768)
+    return failure("Your message is too long.", 413);
+  let raw: unknown;
   try {
-    const { name, email, subject, message } = await request.json();
+    const body = await request.text();
+    if (Buffer.byteLength(body, "utf8") > 32768)
+      return failure("Your message is too long.", 413);
+    raw = JSON.parse(body);
+  } catch {
+    return failure("Please check the form and try again.", 400);
+  }
+  const result = validateContact(raw);
+  if (!result.ok)
+    return failure("Please check the highlighted fields.", 400, {
+      fields: result.errors,
+    });
+  if (result.value.website) return NextResponse.json({ message: "Thank you." });
+  if (!configured())
+    return failure(
+      "The form is unavailable right now. Please email sulavbaral58@gmail.com directly.",
+      503,
+    );
 
-    // Validate required fields
-    if (!name || !email || !subject || !message) {
-      return NextResponse.json(
-        { error: "All fields are required" },
-        { status: 400 }
-      );
-    }
+  // Bounded, per-instance protection. See README for deployment-wide rate limiting.
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
+  const rate = allowRequest(ip);
+  if (!rate.allowed)
+    return NextResponse.json(
+      {
+        error:
+          "Too many enquiries. Please wait a few minutes or email me directly.",
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rate.retryAfter),
+          "Cache-Control": "no-store",
+        },
+      },
+    );
 
-    // Create transporter
+  try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
         user: process.env.GMAIL_USER,
         pass: process.env.GMAIL_APP_PASSWORD,
       },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000,
     });
-
-    // Email to you (receiving the contact form)
-    const mailToYou = {
-      from: process.env.GMAIL_USER,
-      to: "sulavbaral58@gmail.com",
-      subject: `New Contact Form Submission: ${subject}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #d5211b; border-bottom: 2px solid #d5211b; padding-bottom: 10px;">
-            New Contact Form Submission
-          </h2>
-          
-          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="margin-top: 0; color: #333;">Contact Details:</h3>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Subject:</strong> ${subject}</p>
-          </div>
-          
-          <div style="background-color: #fff; padding: 20px; border-left: 4px solid #d5211b; margin: 20px 0;">
-            <h3 style="margin-top: 0; color: #333;">Message:</h3>
-            <p style="line-height: 1.6; color: #555;">${message.replace(
-              /\n/g,
-              "<br>"
-            )}</p>
-          </div>
-          
-          <div style="margin-top: 30px; padding: 15px; background-color: #e8f5e8; border-radius: 5px;">
-            <p style="margin: 0; color: #2d5a2d;">
-              <strong>Reply to:</strong> ${email}
-            </p>
-          </div>
-        </div>
-      `,
-    };
-
-    // Auto-reply email to the sender
-    const autoReply = {
-      from: process.env.GMAIL_USER,
-      to: email,
-      subject: "Thank you for contacting me!",
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #d5211b; border-bottom: 2px solid #d5211b; padding-bottom: 10px;">
-            Thank you for reaching out!
-          </h2>
-          
-          <p>Hi ${name},</p>
-          
-          <p>Thank you for contacting me through my portfolio website. I've received your message and will get back to you as soon as possible, usually within 24 hours.</p>
-          
-          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="margin-top: 0; color: #333;">Your Message Summary:</h3>
-            <p><strong>Subject:</strong> ${subject}</p>
-            <p><strong>Message:</strong> ${message.substring(0, 100)}${
-        message.length > 100 ? "..." : ""
-      }</p>
-          </div>
-          
-          <p>In the meantime, feel free to:</p>
-          <ul>
-            <li>Check out my <a href="https://github.com/tyzrex" style="color: #d5211b;">GitHub</a> for my latest projects</li>
-            <li>Connect with me on <a href="https://www.instagram.com/sulav_baral_58/" style="color: #d5211b;">Instagram</a></li>
-            <li>View my work experience and skills on my website</li>
-          </ul>
-          
-          <p>I'm currently available for freelance projects and full-time opportunities, so I'm excited to discuss your project!</p>
-          
-          <p>Best regards,<br>
-          <strong>Sulav Baral</strong><br>
-          Frontend Developer<br>
-          <a href="mailto:sulavbaral58@gmail.com" style="color: #d5211b;">sulavbaral58@gmail.com</a></p>
-          
-          <div style="margin-top: 30px; padding: 15px; background-color: #fff3f3; border-radius: 5px; border-left: 4px solid #d5211b;">
-            <p style="margin: 0; font-size: 14px; color: #666;">
-              This is an automated response. Please do not reply to this email directly.
-            </p>
-          </div>
-        </div>
-      `,
-    };
-
-    // Send both emails
-    await transporter.sendMail(mailToYou);
-    await transporter.sendMail(autoReply);
-
-    return NextResponse.json(
-      { message: "Email sent successfully" },
-      { status: 200 }
+    await transporter.sendMail(
+      contactEmail(
+        result.value,
+        process.env.GMAIL_USER!,
+        process.env.CONTACT_EMAIL || "sulavbaral58@gmail.com",
+      ),
     );
-  } catch (error) {
-    console.error("Error sending email:", error);
+    // No visitor auto-reply: a secondary delivery cannot turn a received enquiry into a failure.
     return NextResponse.json(
-      { error: "Failed to send email" },
-      { status: 500 }
+      {
+        message: "Your enquiry has been sent. Thank you — I’ll reply by email.",
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch {
+    console.error("Contact email delivery failed.");
+    return failure(
+      "Your message could not be sent. Please try again later or email sulavbaral58@gmail.com directly.",
+      502,
     );
   }
 }

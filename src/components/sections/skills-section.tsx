@@ -35,12 +35,29 @@ export default function SkillSection() {
               </div>
               <div className="mt-5 lg:mt-0">
                 <p className="section-p-typography">
-                  I primarily work with React and NextJS and the libraries
-                  surrounding it as my frontend tools for both personal and
-                  professional projects. I also have some experience with
-                  backend technologies like NodeJS, Express, MongoDB, and
-                  PostgreSQL with a sprinkle of Flutter and Dart for mobile app
-                  development.
+                  I build web applications with TypeScript, React, and Next.js,
+                  and work with Node.js and Express for server-side features
+                  and APIs. I have also used MongoDB and PostgreSQL for data,
+                  and Flutter and Dart for mobile app development.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col">
+            <SectionSubHeader title="AI tools & workflows" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-x-8 xl:gap-x-12 mt-2 md:mt-3">
+              <div className="flex items-center justify-start flex-wrap gap-2 lg:max-w-2xl">
+                {["Claude Code", "OpenAI Codex", "Context engineering", "Agent workflows", "Code review", "Browser testing"].map(skill => (
+                  <WordBadge key={skill} variant="light" word={skill} />
+                ))}
+              </div>
+              <div className="mt-5 lg:mt-0">
+                <p className="section-p-typography">
+                  AI coding tools for implementation, debugging, and refactoring,
+                  supported by clear project context, code review, and checks in
+                  the browser. The focus stays on understanding the changes and
+                  verifying how the finished product works.
                 </p>
               </div>
             </div>
@@ -65,7 +82,7 @@ export default function SkillSection() {
                 <p className="section-p-typography">
                   I use Git for version control and have experience with GitHub
                   and GitLab. I design my projects using Figma and code them in
-                  VSCode. I test my APIs using Postman and Insomnia. I deploy my
+                  VS Code. I test my APIs using Postman and Insomnia. I deploy my
                   projects on Vercel and have experience with Docker and Linux.
                 </p>
               </div>

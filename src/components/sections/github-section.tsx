@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiX } from "@icons-pack/react-simple-icons";
 import SectionSubHeader from "../reusables/section-sub-header";
 import { Avatar, AvatarFallback } from "../ui/avatar";
@@ -20,7 +21,7 @@ export default async function GithubContributions() {
               <span className="ml-2 flex flex-col items-start">
                 <span>{"tyzrex"}</span>
                 <span className="text-sm font-thin ">
-                  CS Student, Kathmandu, Nepal
+                  Software Engineer · Ilmenau, Germany
                 </span>
               </span>
             </CardTitle>
@@ -28,9 +29,7 @@ export default async function GithubContributions() {
           <CardContent>
             <div className="flex flex-col gap-2">
               <div className="flex gap-2 flex-wrap">
-                Public Repos: <span>{48}</span>
-                Followers: <span>{34}</span>
-                Following: <span>{23}</span>
+                <Link href="https://github.com/tyzrex" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent-red">Browse my public repositories ↗</Link>
               </div>
               <div className="flex items-center gap-2">
                 <SiX size={16} />
@@ -43,7 +42,7 @@ export default async function GithubContributions() {
           <GitCalendar />
         </Card> */}
         <Card className="col-span-5 md:col-span-3 flex items-center dark:bg-transparent overflow-hidden p-5 px-5 justify-center w-full">
-          <div className="grid grid-rows-7 gap-1 relative h-full w-full">
+          <div role="img" aria-label="Decorative grid spelling my GitHub handle, tyzrex" className="grid grid-rows-7 gap-1 relative h-full w-full">
             {Array.from({ length: 7 }, (_, i) => (
               <div
                 className="grid grid-cols-52 gap-0.5 md:gap-1 w-full h-full"

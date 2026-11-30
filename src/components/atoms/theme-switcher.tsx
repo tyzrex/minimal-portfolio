@@ -17,8 +17,8 @@ export default function ThemeSwitcher() {
 
   if (!mounted) {
     return (
-      <Button variant={"ghost"} className="rounded-full p-2">
-        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-black dark:border-white "></div>
+      <Button variant="ghost" className="size-10 rounded-full p-0">
+        <div className="size-4 animate-spin rounded-full border-b-2 border-black dark:border-white" />
       </Button>
     );
   }
@@ -28,15 +28,15 @@ export default function ThemeSwitcher() {
       <Button
         onClick={() => toggleTheme()}
         variant={"ghost"}
-        className="rounded-full p-2 "
+        className="size-10 rounded-full p-0"
         name="Toggle Theme"
         title="Toggle Theme"
         aria-label="Toggle Theme"
       >
         {theme?.resolvedTheme === "dark" ? (
-          <Lightbulb size={24} />
+          <Lightbulb size={18} />
         ) : (
-          <Moon size={24} />
+          <Moon size={18} />
         )}
       </Button>
     </>

@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
+export const revalidate = 3600;
 export const metadata = {
+  alternates: { canonical: "/photography" },
   title: "Travel Photography - Sulav Baral",
   description:
     "Join my travel adventures through mobile photography and short videos - exploring Nepal and beyond, one destination at a time",
@@ -14,7 +16,7 @@ export const metadata = {
 
 export default function PhotographyPage() {
   return (
-    <main className="min-h-screen">
+    <main id="main-content" tabIndex={-1} className="min-h-screen">
       <MaxWidthWrapper>
         {/* Hero Section */}
         <section className="py-20 border-b">
@@ -125,25 +127,34 @@ export default function PhotographyPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="https://www.instagram.com/sulav_baral_58/"
-                target="_blank"
+              <Button
+                asChild
+                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600"
               >
-                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600">
+                <Link
+                  href="https://www.instagram.com/sulav_baral_58/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Instagram className="h-5 w-5 mr-2" />
                   Travel Adventures
-                </Button>
-              </Link>
+                </Link>
+              </Button>
 
-              <Link href="https://www.instagram.com/mr.ialboe/" target="_blank">
-                <Button
-                  variant="outline"
-                  className="border-accent-red text-accent-red hover:bg-accent-red hover:text-white bg-transparent"
+              <Button
+                asChild
+                variant="outline"
+                className="border-accent-red text-accent-red hover:bg-accent-red hover:text-white bg-transparent"
+              >
+                <Link
+                  href="https://www.instagram.com/mr.ialboe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <Camera className="h-5 w-5 mr-2" />
                   Short Videos & Reels
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </section>

@@ -4,6 +4,7 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 import {
   SiFacebook,
+  SiLinkedin,
   SiInstagram,
   SiX,
   SiGmail,
@@ -58,14 +59,12 @@ export default function Socials() {
             </Link>
           </p>
           <div className="flex justify-start">
-            <Link href="#contact">
-              <Button
+              <Button asChild
                 variant="outline"
                 className="border-accent-red text-accent-red hover:bg-accent-red hover:text-white bg-transparent"
               >
-                Send a Message
+                <Link href="/#contact">Send a Message</Link>
               </Button>
-            </Link>
           </div>
         </div>
       </div>
@@ -89,7 +88,7 @@ const socialLinks = [
   {
     name: "LinkedIn",
     description: "Professional Network",
-    icon: SiFacebook, // Fixed LinkedIn icon
+    icon: SiLinkedin,
     url: "https://www.linkedin.com/in/sulav-baral/",
   },
   {

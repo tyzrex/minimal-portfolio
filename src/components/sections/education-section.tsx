@@ -1,5 +1,4 @@
-import { Building, Building2Icon } from "lucide-react";
-import WordBadge from "../atoms/word-badge";
+import { Building, GraduationCap } from "lucide-react";
 import SectionHeader from "../reusables/section-header";
 import SectionSubHeader from "../reusables/section-sub-header";
 import SectionWrapper from "../wrappers/section-wrapper";
@@ -11,42 +10,44 @@ export default function EducationSection() {
       <SectionWrapper>
         <SectionHeader title="education" />
 
-        <div className="grid lg:grid-cols-2 gap-5 dark:text-black">
+        <div className="grid gap-5 dark:text-black lg:grid-cols-2">
           <div className="bg-white border dark:bg-transparent dark:text-white dark:border rounded-2xl p-5 md:p-10 relative overflow-hidden">
-            <BorderBeam size={250} duration={12} delay={9} />
+            <BorderBeam size={250} duration={18} delay={0} />
             <SectionSubHeader
-              title="Prime College"
-              icon={<Building className="md:h-8 md:w-8 text-accent-red" />}
+              title="TU Ilmenau"
+              className="!mb-0 text-base md:text-lg"
+              icon={<GraduationCap className="size-5 text-accent-red md:size-6" />}
             />
-
-            <div className="flex flex-col gap-5">
-              <div>
-                <p>
-                  Bachelor in Computer Science & Information Technology
-                  (BSc.CSIT) <br />
-                  June 2021 - July 2025
-                </p>
-              </div>
+            <div className="mt-3 space-y-2">
+              <p className="text-base font-medium leading-snug">
+                Master&apos;s in Data Science
+              </p>
+              <p className="text-sm text-muted-foreground">
+                In progress · Ilmenau, Germany
+              </p>
             </div>
           </div>
-
-          <div className="border dark:bg-transparent dark:text-white dark:border rounded-2xl p-5 md:p-10 relative overflow-hidden">
-            <BorderBeam size={250} duration={12} delay={3} />
+          <div className="bg-white border dark:bg-transparent dark:text-white dark:border rounded-2xl p-5 md:p-10 relative overflow-hidden">
+            <BorderBeam
+              size={250}
+              duration={18}
+              delay={0}
+              className="after:[animation-direction:reverse]"
+            />
             <SectionSubHeader
-              title="
-            Trinity International College
-            "
-              icon={<Building2Icon className="md:h-8 md:w-8 text-accent-red" />}
+              title="Prime College"
+              className="!mb-0 text-base md:text-lg"
+              icon={<Building className="size-5 text-accent-red md:size-6" />}
             />
 
-            <div className="flex flex-col gap-5">
-              <div>
-                <p>
-                  +2 in Science (Computer Science)
-                  <br />
-                  2018 - 2021
-                </p>
-              </div>
+            <div className="mt-3 space-y-2">
+              <p className="text-base font-medium leading-snug">
+                Bachelor in Computer Science &amp; Information Technology
+                (BSc.CSIT)
+              </p>
+              <p className="text-sm text-muted-foreground">
+                June 2021 - July 2025
+              </p>
             </div>
           </div>
         </div>

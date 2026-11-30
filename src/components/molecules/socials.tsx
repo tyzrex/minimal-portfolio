@@ -31,7 +31,7 @@ const data = [
   {
     title: "Github",
     description:
-      "Come checkout my unfinished projects. I have a lot of them. I am a frontend developer and I center divs and push them to github lol.",
+      "Browse my projects, experiments, and the code behind them. I build software across the stack and share selected work on GitHub.",
     speed: 0.8,
   },
 ];

@@ -15,7 +15,7 @@ import MaxWidthWrapper from "@/components/wrappers/max-width-wrapper";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main id="main-content" tabIndex={-1} className="min-h-screen">
       <MaxWidthWrapper>
         <section id="hero">
           <HeroSection />
@@ -35,7 +35,7 @@ export default function Home() {
 
         <div className="py-10 border-b">
           <VelocityScroll
-            text="passionate about creating exceptional user experiences"
+            text="building useful software from interface to infrastructure"
             default_velocity={2}
             className="hero-typography py-2"
           />

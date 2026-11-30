@@ -1,25 +1,15 @@
 "use client";
+import { ReactLenis } from "lenis/react";
+import { useEffect, useState } from "react";
 
-import { ReactLenis, useLenis } from "lenis/react";
-
-export default function LenisWrapper({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <ReactLenis
-      root
-      options={{
-        syncTouch: true,
-        smoothWheel: true,
-        // infinite: true,
-        // lerp: 0.07,
-        // touchInertiaMultiplier: 0.5,
-        // touchMultiplier: 3,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  );
+export default function LenisWrapper({ children }: { children: React.ReactNode }) {
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return <ReactLenis root options={{ smoothWheel: !reducedMotion, syncTouch: false }}>{children}</ReactLenis>;
 }
