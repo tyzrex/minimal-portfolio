@@ -4,8 +4,10 @@ import { Music, Play, ExternalLink } from "lucide-react";
 import { useSpotify } from "@/hooks/useSpotify";
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale } from "@/provider/LocaleProvider";
 
 export default function SpotifyWidget() {
+  const { t } = useLocale();
   const {
     currentTrack,
     isLoading,
@@ -26,7 +28,7 @@ export default function SpotifyWidget() {
               <Music className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </div>
             <span className="ml-3 text-sm text-muted-foreground">
-              Loading music...
+              {t.spotify.loading}
             </span>
           </div>
         </div>
@@ -44,7 +46,7 @@ export default function SpotifyWidget() {
               <Music className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
             </div>
             <span className="ml-3 text-sm text-muted-foreground">
-              Music offline
+              {t.spotify.offline}
             </span>
           </div>
         </div>
@@ -68,7 +70,7 @@ export default function SpotifyWidget() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
               <p className="text-xs text-muted-foreground uppercase tracking-wide">
-                Currently Vibing to
+                {t.spotify.vibingTo}
               </p>
               {currentTrack.isPlaying && (
                 <div className="flex items-center justify-center gap-1 h-4 sm:h-5">
@@ -115,7 +117,7 @@ export default function SpotifyWidget() {
             {currentTrack.albumImageUrl ? (
               <Image
                 src={currentTrack.albumImageUrl}
-                alt={`${currentTrack.album} cover`}
+                alt={`${currentTrack.album} ${t.spotify.coverSuffix}`}
                 width={48}
                 height={48}
                 className="w-full h-full object-cover"

@@ -17,6 +17,8 @@ import {
   type IconType,
 } from "@icons-pack/react-simple-icons";
 import type { Project } from "@/content/projects";
+import { getServerLocale } from "@/lib/i18n-server";
+import { getDictionary } from "@/content/locales";
 
 const stackIcons: Record<string, IconType> = {
   "Next.js": SiNextdotjs,
@@ -41,6 +43,7 @@ export default function WorkCard({
   project: Project;
   priority?: boolean;
 }) {
+  const t = getDictionary(getServerLocale());
   if (project.kind === "personal") {
     const technologies = project.stack
       .map((name) => ({ name, Icon: stackIcons[name] }))
@@ -71,7 +74,7 @@ export default function WorkCard({
             </h3>
             {technologies.length > 0 ? (
               <ul
-                aria-label={`${project.name} technology stack`}
+                aria-label={`${project.name} ${t.projectPage.stackAriaSuffix}`}
                 className="mt-4 flex flex-wrap gap-2 sm:gap-3"
               >
                 {technologies.map(({ name, Icon }) => (

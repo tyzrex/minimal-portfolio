@@ -12,8 +12,13 @@ import ServicesSection from "@/components/sections/services-section";
 import SkillSection from "@/components/sections/skills-section";
 import Socials from "@/components/sections/socials";
 import MaxWidthWrapper from "@/components/wrappers/max-width-wrapper";
+import { getServerLocale } from "@/lib/i18n-server";
+import { getDictionary } from "@/content/locales";
 
 export default function Home() {
+  const locale = getServerLocale();
+  const t = getDictionary(locale);
+
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen">
       <MaxWidthWrapper>
@@ -35,7 +40,7 @@ export default function Home() {
 
         <div className="py-10 border-b">
           <VelocityScroll
-            text="building useful software from interface to infrastructure"
+            text={t.hero.velocityText}
             default_velocity={2}
             className="hero-typography py-2"
           />

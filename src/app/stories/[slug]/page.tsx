@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { articles, readingTime } from "@/content/writing";
+import { articles, getArticles, readingTime } from "@/content/writing";
 import Footer from "@/components/globals/footer";
 import MaxWidthWrapper from "@/components/wrappers/max-width-wrapper";
+import { getServerLocale } from "@/lib/i18n-server";
+import { getDictionary } from "@/content/locales";
 
 export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }));
@@ -14,7 +16,8 @@ export function generateMetadata({
 }: {
   params: { slug: string };
 }): Metadata {
-  const article = articles.find((a) => a.slug === params.slug);
+  const locale = getServerLocale();
+  const article = getArticles(locale).find((a) => a.slug === params.slug);
   return article
     ? {
         title: article.title,
@@ -24,18 +27,20 @@ export function generateMetadata({
     : {};
 }
 export default function ArticlePage({ params }: { params: { slug: string } }) {
-  const article = articles.find((a) => a.slug === params.slug);
+  const locale = getServerLocale();
+  const t = getDictionary(locale);
+  const article = getArticles(locale).find((a) => a.slug === params.slug);
   if (!article) notFound();
   return (
     <main id="main-content" tabIndex={-1}>
       <MaxWidthWrapper>
         <article className="mx-auto max-w-[68ch] py-10 md:py-16">
           <Link href="/stories" className="back-link">
-            <ArrowLeft className="size-4" aria-hidden="true" /> All writing
+            <ArrowLeft className="size-4" aria-hidden="true" /> {t.writingPage.allWriting}
           </Link>
           <header className="border-b pb-8">
             <p className="eyebrow">
-              {article.category} · {readingTime(article)}
+              {article.category} · {readingTime(article, locale)}
             </p>
             <h1 className="hero-typography">{article.title}</h1>
             <p className="section-p-typography mt-5">{article.description}</p>
@@ -55,12 +60,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             ))}
           </div>
           <p className="border-t pt-7 section-p-typography">
-            Have a project to discuss?{" "}
+            {t.writingPage.discussPrompt}{" "}
             <Link
               href="/#contact"
               className="underline underline-offset-4 hover:text-accent-red"
             >
-              Get in touch.
+              {t.writingPage.getInTouch}
             </Link>
           </p>
         </article>

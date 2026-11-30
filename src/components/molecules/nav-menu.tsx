@@ -6,20 +6,22 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { containDialogFocus } from "@/lib/dialog-focus";
 import { X, ArrowUpRight } from "lucide-react";
-
-const primary = [
-  { title: "Home", href: "/" },
-  { title: "Work", href: "/work" },
-  { title: "About", href: "/about" },
-  { title: "Services", href: "/#services" },
-  { title: "Contact", href: "/#contact" },
-];
-const secondary = [
-  { title: "Photography", href: "/photography" },
-  { title: "Writing", href: "/stories" },
-];
+import { useLocale } from "@/provider/LocaleProvider";
+import LanguageSwitcher from "../atoms/language-switcher";
 
 export default function NavMenu({ onClose }: { onClose: () => void }) {
+  const { t } = useLocale();
+  const primary = [
+    { title: t.nav.home, href: "/" },
+    { title: t.nav.work, href: "/work" },
+    { title: t.nav.about, href: "/about" },
+    { title: t.nav.services, href: "/#services" },
+    { title: t.nav.contact, href: "/#contact" },
+  ];
+  const secondary = [
+    { title: t.nav.photography, href: "/photography" },
+    { title: t.nav.writing, href: "/stories" },
+  ];
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<number | null>(null);
@@ -86,25 +88,28 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
       >
         <div className="flex h-20 md:h-28 items-center justify-between border-b border-white/15">
           <p id="navigation-title" className="text-2xl">
-            Navigation
+            {t.nav.navigationTitle}
           </p>
-          <button
-            type="button"
-            aria-label="Close navigation"
-            onClick={close}
-            className="flex size-10 items-center justify-center rounded-full bg-accent-red hover:bg-accent-red/90"
-          >
-            <X className="size-5" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher onDark onSwitch={close} />
+            <button
+              type="button"
+              aria-label={t.nav.closeNavigation}
+              onClick={close}
+              className="flex size-10 items-center justify-center rounded-full bg-accent-red hover:bg-accent-red/90"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
         <nav
-          aria-label="Main navigation"
+          aria-label={t.nav.mainAria}
           className="site-menu-links py-10 flex flex-col gap-5"
           onMouseLeave={() => setSelectedIndicator(pathname)}
         >
           {primary.map((item, index) => (
             <div
-              key={item.title}
+              key={item.href}
               className="site-menu-item relative flex items-center"
               style={{ "--menu-index": index } as CSSProperties}
               onMouseEnter={() => setSelectedIndicator(item.href)}
@@ -131,12 +136,12 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
           ))}
         </nav>
         <nav
-          aria-label="More about Sulav"
+          aria-label={t.nav.moreAria}
           className="flex flex-col gap-4 border-t border-white/15 pt-7 text-lg text-white/70"
         >
           {secondary.map((item) => (
             <Link
-              key={item.title}
+              key={item.href}
               href={item.href}
               onClick={close}
               className="hover:text-white"

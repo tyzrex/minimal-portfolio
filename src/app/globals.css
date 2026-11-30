@@ -158,8 +158,18 @@
   }
 }
 
-body {
-  transition: background-color 0.4s, color 0.4s, border 0.4s;
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-transition::view-transition-new(root) {
+  z-index: 9999;
 }
 
 @media (min-width: 1920px) {

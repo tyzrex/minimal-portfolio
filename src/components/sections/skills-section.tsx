@@ -2,15 +2,19 @@ import WordBadge from "../atoms/word-badge";
 import SectionHeader from "../reusables/section-header";
 import SectionSubHeader from "../reusables/section-sub-header";
 import SectionWrapper from "../wrappers/section-wrapper";
+import { getServerLocale } from "@/lib/i18n-server";
+import { getDictionary } from "@/content/locales";
 
 export default function SkillSection() {
+  const t = getDictionary(getServerLocale());
+
   return (
     <>
       <SectionWrapper>
-        <SectionHeader title="skills" />
+        <SectionHeader title={t.skills.title} />
         <div className="flex flex-col gap-10">
           <div className="flex flex-col">
-            <SectionSubHeader title="Languages and Frameworks" />
+            <SectionSubHeader title={t.skills.languagesTitle} />
             <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-x-8 xl:gap-x-12 mt-2 md:mt-3">
               <div className="flex  items-center justify-start flex-wrap gap-2 lg:max-w-2xl">
                 <WordBadge variant={"light"} word="react" />
@@ -35,36 +39,30 @@ export default function SkillSection() {
               </div>
               <div className="mt-5 lg:mt-0">
                 <p className="section-p-typography">
-                  I build web applications with TypeScript, React, and Next.js,
-                  and work with Node.js and Express for server-side features
-                  and APIs. I have also used MongoDB and PostgreSQL for data,
-                  and Flutter and Dart for mobile app development.
+                  {t.skills.languagesDescription}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col">
-            <SectionSubHeader title="AI tools & workflows" />
+            <SectionSubHeader title={t.skills.aiTitle} />
             <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-x-8 xl:gap-x-12 mt-2 md:mt-3">
               <div className="flex items-center justify-start flex-wrap gap-2 lg:max-w-2xl">
-                {["Claude Code", "OpenAI Codex", "Context engineering", "Agent workflows", "Code review", "Browser testing"].map(skill => (
+                {t.skills.aiSkills.map(skill => (
                   <WordBadge key={skill} variant="light" word={skill} />
                 ))}
               </div>
               <div className="mt-5 lg:mt-0">
                 <p className="section-p-typography">
-                  AI coding tools for implementation, debugging, and refactoring,
-                  supported by clear project context, code review, and checks in
-                  the browser. The focus stays on understanding the changes and
-                  verifying how the finished product works.
+                  {t.skills.aiDescription}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col">
-            <SectionSubHeader title="Tools and Technologies" />
+            <SectionSubHeader title={t.skills.toolsTitle} />
             <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-x-8 xl:gap-x-12 mt-2 md:mt-3">
               <div className="flex items-center justify-start flex-wrap gap-2 lg:max-w-2xl">
                 <WordBadge variant={"light"} word="git" />
@@ -80,10 +78,7 @@ export default function SkillSection() {
               </div>
               <div className="mt-5 lg:mt-0">
                 <p className="section-p-typography">
-                  I use Git for version control and have experience with GitHub
-                  and GitLab. I design my projects using Figma and code them in
-                  VS Code. I test my APIs using Postman and Insomnia. I deploy my
-                  projects on Vercel and have experience with Docker and Linux.
+                  {t.skills.toolsDescription}
                 </p>
               </div>
             </div>

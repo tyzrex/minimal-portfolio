@@ -5,6 +5,7 @@ import Image from "next/image";
 import { containDialogFocus } from "@/lib/dialog-focus";
 import { useLenis } from "lenis/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLocale } from "@/provider/LocaleProvider";
 
 export type Photograph = {
   id: string;
@@ -13,6 +14,7 @@ export type Photograph = {
   caption: string;
 };
 export default function PhotoGallery({ photos, screens = false }: { photos: Photograph[]; screens?: boolean }) {
+  const { t } = useLocale();
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const lenis = useLenis();
@@ -68,7 +70,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
                 setFailed(false);
                 setSelected(i);
               }}
-              aria-label={`Open ${item.alt}`}
+              aria-label={`${t.gallery.openPrefix} ${item.alt}`}
               className={`relative block ${screens ? "aspect-[16/10] border" : "aspect-[4/5]"} w-full overflow-hidden rounded-lg bg-muted group`}
             >
               <Image
@@ -109,7 +111,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
             move(1);
           }
         }}
-        aria-label="Photograph viewer"
+        aria-label={t.gallery.viewerAria}
         className="m-auto w-[94vw] max-w-5xl rounded-xl border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/80"
       >
         {photo && (
@@ -120,7 +122,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
               </p>
               <button
                 type="button"
-                aria-label="Close photograph"
+                aria-label={t.gallery.close}
                 onClick={close}
                 className="flex size-10 items-center justify-center rounded-full hover:bg-secondary"
               >
@@ -130,8 +132,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
             <div className="relative h-[65dvh] bg-muted/30 rounded-lg">
               {failed ? (
                 <p role="status" className="p-8 text-muted-foreground">
-                  This photograph could not load. Try another image or reopen
-                  the gallery.
+                  {t.gallery.loadError}
                 </p>
               ) : (
                 <Image
@@ -148,7 +149,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
               <button
                 type="button"
                 onClick={() => move(-1)}
-                aria-label="Previous photograph"
+                aria-label={t.gallery.previous}
                 className="flex size-11 items-center justify-center rounded-full border"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
@@ -159,7 +160,7 @@ export default function PhotoGallery({ photos, screens = false }: { photos: Phot
               <button
                 type="button"
                 onClick={() => move(1)}
-                aria-label="Next photograph"
+                aria-label={t.gallery.next}
                 className="flex size-11 items-center justify-center rounded-full border"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />

@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import BasketballGame from "./basketball-game";
 import geometry from "@/content/brand-geometry.json";
+import { useLocale } from "@/provider/LocaleProvider";
 
 // Equal spacing keeps curved letters and straight braces equally woven.
 function weave(contour: number[][]) {
@@ -17,6 +18,7 @@ function weave(contour: number[][]) {
 const letterWeaves=geometry.contours.slice(0,geometry.dotIndex).map(weave);
 const initial = { yaw: -18, pitch: 12 };
 export default function BrandWireframe() {
+  const { t } = useLocale();
   const faceGradientId = `brand-face-${useId().replace(/:/g, "")}`;
   const [view, setView] = useState(initial);
   const [courtOpen, setCourtOpen] = useState(false);
@@ -39,7 +41,7 @@ export default function BrandWireframe() {
     <div data-court-open={courtOpen} className="w-full max-w-[560px] mx-auto pb-10">
       <div className="relative">
       <div
-        tabIndex={courtOpen ? -1 : 0} aria-hidden={courtOpen || undefined} role="group" aria-label="Interactive sb. monogram" aria-describedby="brand-instructions"
+        tabIndex={courtOpen ? -1 : 0} aria-hidden={courtOpen || undefined} role="group" aria-label={t.brand.groupAria} aria-describedby="brand-instructions"
         className={`rounded-xl touch-pan-y select-none ${courtOpen ? "pointer-events-none" : "cursor-grab active:cursor-grabbing"}`}
         onKeyDown={event => {
           if (courtOpen) return;
@@ -89,10 +91,10 @@ export default function BrandWireframe() {
       <BasketballGame onActiveChange={setCourtOpen} home={(() => {const [x,y]=project([204,109],-38).split(",").map(Number);return {x,y:y-80};})()} />
       </div>
       <div aria-hidden={courtOpen || undefined} className={`flex min-h-5 flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-muted-foreground ${courtOpen ? "invisible pointer-events-none" : ""}`}>
-        <span id="brand-instructions">Drag to turn<span className="sr-only">. Use arrow keys to rotate, Enter to reset.</span></span>
-        <button type="button" tabIndex={courtOpen ? -1 : undefined} aria-pressed={outline} onClick={() => setOutline(!outline)} className="hover:text-foreground underline underline-offset-4">{outline ? "Solid" : "Outline"}</button>
-        <span>Drag the ball to shoot ↗</span>
-        <button type="button" tabIndex={courtOpen ? -1 : undefined} onClick={() => setView(initial)} className="hover:text-foreground">Reset view</button>
+        <span id="brand-instructions">{t.brand.dragToTurn}<span className="sr-only">{t.brand.srInstructions}</span></span>
+        <button type="button" tabIndex={courtOpen ? -1 : undefined} aria-pressed={outline} onClick={() => setOutline(!outline)} className="hover:text-foreground underline underline-offset-4">{outline ? t.brand.solid : t.brand.outline}</button>
+        <span>{t.brand.dragBall}</span>
+        <button type="button" tabIndex={courtOpen ? -1 : undefined} onClick={() => setView(initial)} className="hover:text-foreground">{t.brand.resetView}</button>
       </div>
     </div>
   );
