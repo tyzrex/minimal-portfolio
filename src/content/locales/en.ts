@@ -39,7 +39,7 @@ export const en = {
     writing: "Writing",
   },
   hero: {
-    headline: "नमस्ते, i am sulav baral, software engineer in ilmenau",
+    headline: "नमस्ते, I am Sulav Baral, software engineer in Ilmenau",
     description:
       "I build web applications and software products across the stack. I'm currently pursuing a Master's in Data Science at TU Ilmenau, after working as an Associate Software Engineer at Hamro Patro. Kathmandu is home, and Ilmenau is home for now.",
     startProject: "Start a project",

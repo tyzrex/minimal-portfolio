@@ -41,7 +41,7 @@ export const de: Dictionary = {
     writing: "Beiträge",
   },
   hero: {
-    headline: "hallo, ich bin sulav baral, softwareentwickler in ilmenau",
+    headline: "Hallo, ich bin Sulav Baral, Softwareentwickler in Ilmenau",
     description:
       "Ich entwickle Webanwendungen und Softwareprodukte über den gesamten Stack. Derzeit absolviere ich meinen Master in Data Science an der TU Ilmenau, nachdem ich als Associate Software Engineer bei Hamro Patro gearbeitet habe. Kathmandu ist meine Heimat, und Ilmenau ist mein aktuelles Zuhause.",
     startProject: "Projekt anfragen",

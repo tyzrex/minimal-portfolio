@@ -24,9 +24,9 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label={t.nav.brandAria}
-            className="shrink-0 text-xl averta-bold transition-colors hover:text-accent-red sm:text-2xl"
+            className="shrink-0 text-3xl averta-bold transition-colors hover:text-accent-red sm:text-4xl"
           >
-            Sulav Baral
+            &lt;sb<span className="text-accent-red">.</span>/&gt;
           </Link>
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
             <nav
