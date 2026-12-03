@@ -52,7 +52,9 @@ export default function LanguageSwitcher({
             className={cn(
               "inline-flex h-8 min-w-9 items-center justify-center gap-1.5 rounded-full px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-red sm:min-w-[5.25rem] sm:px-2.5",
               active
-                ? "bg-accent-red text-white shadow-sm"
+                ? onDark
+                  ? "bg-white/10 text-white shadow-sm"
+                  : "bg-background text-foreground shadow-sm dark:bg-white/10 dark:text-white"
                 : onDark
                   ? "text-white/70 hover:bg-white/10 hover:text-white"
                   : "text-muted-foreground hover:bg-background hover:text-foreground",
@@ -70,6 +72,13 @@ export default function LanguageSwitcher({
             <span className="hidden font-medium sm:inline">
               {code === "en" ? "English" : "Deutsch"}
             </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "size-1.5 shrink-0 rounded-full bg-accent-red transition-opacity",
+                active ? "opacity-100" : "opacity-0",
+              )}
+            />
           </button>
         );
       })}
