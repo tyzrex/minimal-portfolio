@@ -43,6 +43,14 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const element = dialog.current;
     const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      const currentPadding = Number.parseFloat(
+        window.getComputedStyle(document.body).paddingRight,
+      ) || 0;
+      document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
+    }
     document.body.style.overflow = "hidden";
     lenis?.stop();
     if (element && !element.open) element.showModal();
@@ -54,6 +62,7 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
       if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
       element?.close();
       document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
       lenis?.start();
     };
   }, [lenis]);
