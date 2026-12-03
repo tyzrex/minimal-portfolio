@@ -10,7 +10,9 @@ export default function BurgerMenu() {
   const trigger = useRef<HTMLButtonElement>(null);
   const previouslyOpen = useRef(false);
   useEffect(() => {
-    if (!isActive && previouslyOpen.current) trigger.current?.focus();
+    if (!isActive && previouslyOpen.current) {
+      trigger.current?.focus({ preventScroll: true });
+    }
     previouslyOpen.current = isActive;
   }, [isActive]);
   const close = () => {

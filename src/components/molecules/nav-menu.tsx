@@ -42,18 +42,18 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     const element = dialog.current;
-    const overflow = document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
     if (element && !element.open) element.showModal();
     // Let the dialog enter the top layer before changing its transform so the
     // browser has a real starting frame to animate from.
     const frame = requestAnimationFrame(() => setVisible(true));
-    document.body.style.overflow = "hidden";
-    lenis?.stop();
     return () => {
       cancelAnimationFrame(frame);
       if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
       element?.close();
-      document.body.style.overflow = overflow;
+      document.body.style.overflow = previousOverflow;
       lenis?.start();
     };
   }, [lenis]);
@@ -80,7 +80,7 @@ export default function NavMenu({ onClose }: { onClose: () => void }) {
             close();
         }
       }}
-      className="site-menu fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-[min(90vw,36rem)] max-w-none border-l bg-neutral-900 text-white p-0 dark:bg-background shadow-2xl"
+      className="site-menu fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-[min(90vw,36rem)] max-w-none bg-neutral-900 text-white p-0 dark:bg-background shadow-2xl"
     >
       <div
         data-lenis-prevent
